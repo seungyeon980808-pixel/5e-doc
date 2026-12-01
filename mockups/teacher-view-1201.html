@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5E 공문서 · 선생님 시선 시안</title>
+<style>
+:root{
+  --gulim:Gulim,'굴림',Dotum,'돋움','Apple SD Gothic Neo',sans-serif;
+  --dotum:Dotum,'돋움',Gulim,'Apple SD Gothic Neo',sans-serif;
+  --malgun:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;
+  --batang:Batang,'바탕','HCR Batang',serif;
+  --human:'휴먼명조','HCR Batang',Batang,serif;
+  --hyhead:'HYHeadLine','HY헤드라인M','Malgun Gothic',sans-serif;
+  --hygo:'HYGothic','HY중고딕','Malgun Gothic',sans-serif;
+  --seal:'HYPMokGak','HYPMokGak-Bold','HY목각파임B','HYGungSo','HYGungSo-Bold',Batang,serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#1b1d22}
+
+/* ===== 방(배경) ===== */
+.room{position:fixed;inset:0;background:radial-gradient(120% 80% at 50% 25%,#3a3f49 0%,#23262d 55%,#16181c 100%);overflow:hidden}
+.room::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 30% at 50% 42%,#9ec5ff14,transparent 70%);pointer-events:none}
+.desk{position:absolute;left:-10%;right:-10%;bottom:0;height:24vh;background:linear-gradient(#6b5644,#4a3a2d 40%,#3a2d23);box-shadow:0 -1px 0 #8a7360 inset,0 -30px 60px -20px #0008 inset}
+.desk::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff06 0 2px,transparent 2px 9px),repeating-linear-gradient(90deg,#00000010 0 1px,transparent 1px 37px)}
+
+/* ===== 카메라(모니터째로 확대) ===== */
+.rig{position:absolute;left:0;top:0;width:100vw;height:100vh;transform-origin:0 0;transition:transform 1.15s cubic-bezier(.65,0,.25,1);will-change:transform}
+.monitor{position:absolute;left:50%;top:6vh;width:min(88vw,calc(68vh * 1.6 + 36px));transform:translateX(-50%)}
+.bezel{position:relative;background:linear-gradient(#26282c,#16171a);border-radius:14px;padding:12px 12px 34px;box-shadow:0 0 0 1px #000,0 1px 0 1px #3a3d42 inset,0 40px 80px -30px #000c,0 0 120px -30px #6ea8ff33}
+.bezel::after{content:"5E";position:absolute;left:50%;bottom:9px;transform:translateX(-50%);font:italic 700 13px/1 Georgia,serif;color:#5d6168;letter-spacing:.05em}
+.bezel .led{position:absolute;right:22px;bottom:14px;width:5px;height:5px;border-radius:50%;background:#4dabf7;box-shadow:0 0 6px #4dabf7}
+.screen{position:relative;aspect-ratio:16/10;background:#000;border-radius:3px;overflow:hidden}
+.glare{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#ffffff10 0%,#ffffff05 30%,transparent 45%,transparent 70%,#ffffff06 100%);z-index:50}
+.neck{position:relative;margin:0 auto;width:13%;height:9vh;background:linear-gradient(90deg,#2a2c30,#4a4d53 45%,#2b2d31);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.base{margin:-2px auto 0;width:34%;height:2.2vh;border-radius:50%/100% 100% 30% 30%;background:linear-gradient(#55585e,#2a2c30);box-shadow:0 14px 24px -8px #000c}
+
+/* ===== 화면 속 가상 화면(1600×1000) ===== */
+#scr{position:absolute;left:0;top:0;width:1600px;height:1000px;transform-origin:0 0;background:#fff;font:14px/1.4 var(--dotum);color:#222;overflow:hidden}
+.chrome{height:40px;background:#dee1e6;display:flex;align-items:flex-end;padding:0 10px;gap:6px}
+.chrome .tab{height:32px;background:#fff;border-radius:8px 8px 0 0;padding:0 14px;display:flex;align-items:center;gap:8px;font:13px var(--malgun);min-width:220px}
+.chrome .tab.off{background:transparent;color:#555}
+.addr{height:38px;background:#fff;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:14px;padding:0 14px;font:13px var(--malgun);color:#555}
+.addr .u{flex:1;background:#f1f3f4;border-radius:16px;padding:6px 14px;color:#202124}
+/* 업무 화면 */
+.ew-top{display:flex;align-items:center;gap:22px;height:64px;padding:0 18px;border-bottom:1px solid #ddd}
+.ew-logo{font:900 30px/1 var(--malgun);letter-spacing:-1px;color:#1c4fa0}
+.ew-logo b{color:#e03131}
+.ew-time{font-size:12px;color:#555}.ew-time b{background:#2b8a3e;color:#fff;padding:1px 5px;font-weight:400;margin-left:4px}
+.ew-mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ew-mid .box{width:460px;height:26px;border:1px solid #bbb;background:#f6f6f6;font-size:12px;color:#888;padding:5px 9px}
+.ew-mid .cnt{font-size:13.5px}.ew-mid .cnt b{color:#1c4fa0}.ew-mid .cnt i{font-style:normal;color:#e03131;font-weight:700}
+.ew-nav{display:flex;height:42px;background:#1e1e1e;color:#fff;font:700 17px/42px var(--malgun)}
+.ew-nav .home{width:300px;background:#2f7fd8;padding:0 22px;display:flex;justify-content:space-between}
+.ew-nav span{padding:0 24px;border-right:1px solid #444}
+.ew-main{display:grid;grid-template-columns:300px 1fr 120px;height:calc(1000px - 40px - 38px - 64px - 42px)}
+.ew-left{border-right:1px solid #ccc;background:#fafafa;display:flex;flex-direction:column}
+.ew-left .t2{display:flex}.ew-left .t2 div{flex:1;text-align:center;padding:12px 0;font:700 15px var(--malgun);background:#e9e9e9;color:#666}.ew-left .t2 .on{background:#1e3a5f;color:#fff}
+.ew-left h3{margin:0 auto;text-align:center;font:700 19px/58px var(--malgun);border-bottom:3px solid #2f7fd8;width:60%}
+.ew-left ul{list-style:none;margin:0;padding:0}
+.ew-left li{padding:12px 32px;border-bottom:1px solid #ddd;font:16px var(--malgun);display:flex;justify-content:space-between;background:#fff}
+.ew-left li.on{background:#eef3fb;font-weight:700}
+.ew-c{padding:16px 20px}
+.ew-path{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #ddd;padding-bottom:9px}
+.ew-path h2{margin:0;font:700 20px var(--malgun)}.ew-path .bc{color:#1c7ed6;font-size:13px}.ew-path .sp{flex:1}
+.gbs{display:flex;gap:5px;justify-content:flex-end;margin:12px 0}
+.gb{background:#2f8a1e;color:#fff;font:700 13px/1 var(--malgun);padding:8px 11px}
+.flt{border:1px solid #8bc34a;background:#f7fbef;padding:11px 16px;display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.flt i{width:220px;height:24px;border:1px solid #bbb;background:#fff;display:block}
+.lst{width:100%;border-collapse:collapse;font-size:14px}
+.lst th{background:#555;color:#fff;padding:10px 6px;border-right:1px solid #777}
+.lst td{border-bottom:1px solid #ddd;padding:11px 6px;text-align:center}
+.lst td.t{text-align:left;color:#2f8a1e}
+.lst tr.hot td{background:#fffbe6}.lst tr.hot td.t{font-weight:700;color:#1b5e20}
+.lst tr.hover td{background:#e7f1ff}
+.lst .rv{color:#c2255c}.lst .n{display:inline-block;background:#2f8a1e;color:#fff;font:700 11px/15px var(--malgun);padding:0 4px;margin-right:6px}
+.ew-r{background:#1e2a3a;color:#fff;text-align:center;font:14px/2.4 var(--malgun)}.ew-r .ql{background:#2f7fd8;font:700 16px/44px var(--malgun)}
+/* 문서관리카드 창 */
+.card{position:absolute;left:190px;top:56px;width:1220px;height:920px;background:#f3f3f3;border:1px solid #777;box-shadow:0 30px 80px -20px #000a;font:13.5px/1.4 var(--malgun);transform:scale(.92);opacity:0;pointer-events:none;transition:transform .35s cubic-bezier(.2,1.2,.4,1),opacity .2s;display:flex;flex-direction:column}
+.card.on{transform:none;opacity:1}
+.card-t{display:flex;justify-content:space-between;background:#2c82c9;color:#fff;font-weight:700;padding:9px 14px}
+.card-b{display:flex;justify-content:flex-end;gap:4px;padding:10px 14px 6px}
+.card-tabs{display:flex;padding:0 14px;border-bottom:2px solid #1e3a5f}
+.card-tabs div{padding:8px 20px;background:#e9ecef;border:1px solid #ccc;border-bottom:0;margin-right:2px}
+.card-tabs .on{background:#1e3a5f;color:#fff;font-weight:700}
+.hwp{margin:10px 14px 0;border:1px solid #999;background:#fff;flex:1;display:flex;flex-direction:column;min-height:0}
+.hwp-m{display:flex;gap:18px;padding:5px 12px;border-bottom:1px solid #ccc;font-size:12.5px;background:#f8f8f8}
+.hwp-a{position:relative;flex:1;background:#8a8a8a;overflow:hidden}
+.pages{position:absolute;left:0;right:0;top:0;padding:22px 0 40px;transition:transform 1.1s cubic-bezier(.45,0,.2,1)}
+.doc{display:none}.doc.on{display:block}
+.att{margin:8px 14px 12px;background:#fff;border:1px solid #bbb;font-size:13px}
+.att .h{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:1px solid #ddd}
+.att table{width:100%;border-collapse:collapse}
+.att td{border-bottom:1px solid #eee;padding:6px 10px}
+.att td a{color:#1c4fa0}
+.att tr.hover td{background:#e7f1ff}
+/* A4 */
+.page{width:794px;min-height:1123px;margin:0 auto;background:#fff;box-shadow:0 2px 6px #0005;position:relative;color:#000}
+.gm{padding:58px 70px 40px;font:15px/1.75 var(--gulim)}
+.gm .slogan{text-align:center;font-size:12.5px;letter-spacing:.04em;margin:0 0 8px}
+.gm .head{display:grid;grid-template-columns:110px 1fr 110px;align-items:center;margin-bottom:26px}
+.gm .lg{font:italic 900 52px/1 Georgia,serif;color:#1098ad}
+.gm .org{text-align:center;font-size:27px;letter-spacing:.04em}
+.gm .catch{justify-self:end;text-align:right;font:italic 800 15px/1.05 var(--malgun);transform:rotate(-6deg)}
+.gm .catch b{display:block;color:#2b8a3e}.gm .catch i{display:block;color:#1c7ed6}
+.gm .row{display:grid;grid-template-columns:62px 1fr}
+.gm .row.t{border-bottom:1px solid #000;padding-bottom:2px;margin-bottom:8px}
+.gm p{margin:0}
+.gm .l1{padding-left:18px;text-indent:-18px}
+.gm .l2{padding-left:40px;text-indent:-22px}
+.gm .q{color:#555}
+.gm .ph{background:#fff3bf;padding:0 3px}
+.gm .blue{color:#1f4fe0;font-weight:700}
+.gm .gband{margin:22px auto 20px;width:66%;background:#ececec;text-align:center;padding:5px;font:14px var(--batang)}
+.gm .attl{display:grid;grid-template-columns:52px 1fr}
+.gm .sign{position:relative;text-align:center;font:700 26px var(--gulim);margin:70px 0 10px}
+.gm .seal{position:absolute;left:calc(50% + 46px);top:-44px;width:92px;height:92px;mix-blend-mode:multiply;opacity:0;transform:scale(1.6) rotate(-8deg);transition:opacity .12s,transform .3s cubic-bezier(.2,1.5,.4,1)}
+.gm .seal.on{opacity:.92;transform:scale(1) rotate(-2deg)}
+.gm .rcv{display:grid;grid-template-columns:62px 1fr;font-size:13px;margin:16px 0 8px}
+.gm .gbar{height:9px;background:#c8c8c8;margin:0 0 12px}
+.gm .appr{display:flex;gap:14px;align-items:flex-end;font-size:12px;margin-bottom:10px}
+.gm .appr b{font-size:16px}
+.gm .foot{font-size:13px;line-height:1.95}
+.gm .foot .r{display:flex;justify-content:space-between;gap:10px}
+/* 계획안 */
+.pl{padding:56px 70px;font:15.5px/1.7 var(--human);text-align:justify}
+.pl .tt{position:relative;text-align:center;font:27px var(--hyhead);padding:12px 0 13px;margin-bottom:6px}
+.pl .tt::before,.pl .tt::after{content:"";position:absolute;left:0;right:0;height:8px}
+.pl .tt::before{top:0;background:linear-gradient(90deg,#111 0 18%,#0d6fd1 18%)}
+.pl .tt::after{bottom:0;background:linear-gradient(90deg,#e03131 0 18%,#111 18%)}
+.pl .by{text-align:right;margin-bottom:22px}
+.pl .sec{display:flex;gap:8px;margin:24px 0 10px;font:22px var(--hyhead)}
+.pl .sec .n{width:54px;background:#0e6fb4;color:#fff;display:grid;place-items:center;font-family:var(--human)}
+.pl .sec .m{flex:1;background:#eaf1fb;border:1px solid #333;padding:5px 14px;letter-spacing:.3em}
+.pl .sub{display:flex;width:50%;border-bottom:1.5px solid #333;margin:18px 0 8px;font:19px var(--hyhead)}
+.pl .sub .n{width:54px;background:#1f3864;color:#fff;display:grid;place-items:center}.pl .sub .m{padding:2px 14px}
+.pl ul{list-style:none;margin:0;padding:0}.pl li{position:relative;padding-left:22px;margin:2px 0}.pl li::before{content:"❍";position:absolute;left:0;font-size:.9em}
+.pl ul.o{padding-left:20px}.pl ul.o li::before{content:"◦"}
+.pl li.cut span{background:linear-gradient(#e03131,#e03131) 0 58%/0 2px no-repeat;transition:background-size .8s}
+.pl li.cut.x span{background-size:100% 2px;color:#999}
+.pl table{width:100%;border-collapse:collapse;margin:8px 0;font:14px/1.5 var(--hygo);border-top:2px solid #111;border-bottom:2px solid #111}
+.pl th{background:#e5ecf6;border:1px solid #444;border-bottom:3px double #444;padding:6px;font-weight:400}
+.pl td{border:1px solid #444;padding:6px 8px;text-align:center}.pl td.l{text-align:left}
+.pl th:first-child,.pl td:first-child{border-left:0}.pl th:last-child,.pl td:last-child{border-right:0}
+.pl .memo{position:absolute;right:-6px;transform:translateX(100%);width:220px;background:#fff;border:1px solid #74c0fc;border-left:4px solid #1c7ed6;padding:8px 10px;font:12.5px/1.5 var(--malgun);box-shadow:0 8px 20px -10px #0006;text-align:left;opacity:0;transition:opacity .4s}
+.pl .memo.on{opacity:1}.pl .memo b{display:block;color:#1c7ed6;font-size:11px}
+/* 신청서 */
+.fm{padding:46px 52px;font:13.5px/1.5 var(--malgun)}
+.fm .hd{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:8px}
+.fm h2{margin:6px 0 6px;text-align:center;font:700 26px var(--batang);letter-spacing:.35em}
+.fm .mode{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+.fm .mode span{border:1px solid #888;padding:4px 14px;font-size:12.5px}
+.fm .mode span.on{background:#111;color:#fff;border-color:#111}
+.fm .gd{font-size:11.5px;margin-bottom:4px}
+.fm table{width:100%;border-collapse:collapse;table-layout:fixed}
+.fm th,.fm td{border:1px solid #888;padding:8px 9px;text-align:left;vertical-align:middle}
+.fm tr>*:first-child{border-left:0}.fm tr>*:last-child{border-right:0}
+.fm .top{border-top:2.5px solid #111}.fm .bot{border-bottom:2.5px solid #111}
+.fm th{background:#f2f2f2;font-weight:600;width:18%}
+.fm th.sd{width:8%;writing-mode:vertical-rl;text-align:center;letter-spacing:.5em;background:#e9e9e9}
+.fm .hr td,.fm .hr th{background:#ededed;font-size:12px}
+.fm .in{display:block;min-height:1.5em;border-bottom:1px dashed #bbb;color:#111}
+.fm .in:empty::before{content:attr(data-ph);color:#b5b5b5}
+.fm .ck{font-family:Consolas,monospace}
+.fm .pl2{text-align:center;margin:22px 0 10px}.fm .dt{text-align:right;letter-spacing:.1em}
+.fm .nm{text-align:right;margin:8px 0 16px}.fm .to{font:700 17px var(--malgun);margin-bottom:16px}
+.fm .send{display:block;margin:18px auto 0;background:#2f8a1e;color:#fff;font:700 15px var(--malgun);padding:11px 30px;border:0;width:fit-content}
+.fm .size{text-align:right;font-size:10.5px;color:#888;margin-top:8px}
+.caret::after{content:"";display:inline-block;width:1.5px;height:1em;background:#111;vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* 발송 */
+.sendbox{position:absolute;left:50%;top:50%;width:520px;transform:translate(-50%,-50%) scale(.9);opacity:0;transition:all .3s;background:#fff;border:1px solid #777;box-shadow:0 30px 70px -20px #000b;font:14px/1.6 var(--malgun);pointer-events:none}
+.sendbox.on{opacity:1;transform:translate(-50%,-50%)}
+.sendbox .t{background:#2c82c9;color:#fff;font-weight:700;padding:8px 14px}
+.sendbox .b{padding:18px 22px}
+.sendbox .bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin:10px 0}
+.sendbox .bar i{display:block;height:100%;width:0;background:#2f8a1e;transition:width 1.4s ease}
+.out{position:absolute;left:50%;top:52%;width:900px;transform:translate(-50%,-50%) scale(.92);opacity:0;transition:all .35s cubic-bezier(.2,1.2,.4,1);background:#fff;border:1px solid #777;box-shadow:0 40px 90px -20px #000c;font:14px/1.6 var(--malgun);pointer-events:none}
+.out.on{opacity:1;transform:translate(-50%,-50%)}
+.out .t{display:flex;justify-content:space-between;background:#1e3a5f;color:#fff;font-weight:700;padding:9px 14px}
+.out .b{padding:22px 26px}
+.out pre{background:#f7f7f5;border:1px solid #ddd;padding:14px 16px;font:12.5px/1.65 Consolas,monospace;white-space:pre-wrap;height:300px;overflow:hidden;margin:10px 0}
+.out .cp{background:#111;color:#fff;font-weight:700;padding:9px 18px;display:inline-block}
+.out .last{text-align:center;font:700 30px var(--batang);margin:18px 0 4px}
+
+/* 커서 */
+.cursor{position:absolute;left:0;top:0;width:26px;height:26px;z-index:40;pointer-events:none;transition:transform .9s cubic-bezier(.45,0,.2,1);filter:drop-shadow(0 2px 2px #0006)}
+.ring{position:absolute;z-index:39;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid #339af0;pointer-events:none;animation:ring .5s ease-out forwards}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.3);opacity:0}}
+
+/* ===== 속마음 말풍선(화면 밖, 선생님 쪽) ===== */
+.talk{position:fixed;left:50%;bottom:4.5vh;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:min(820px,92vw)}
+.bub{display:flex;gap:10px;align-items:flex-end;opacity:0;transform:translateY(10px) scale(.96);transition:all .35s cubic-bezier(.2,1.3,.4,1)}
+.bub.on{opacity:1;transform:none}
+.bub .who{flex-shrink:0;width:38px;height:38px;border-radius:50%;background:linear-gradient(#ffe8cc,#ffc078);display:grid;place-items:center;font:700 13px var(--malgun);color:#7a3e00;box-shadow:0 4px 10px -4px #0008}
+.bub .tx{position:relative;background:#fff;color:#111;font:600 18px/1.45 var(--malgun);padding:12px 18px;border-radius:18px 18px 18px 4px;box-shadow:0 14px 30px -12px #000c;max-width:680px}
+.bub.think .tx{background:#f1f3f5;color:#333;font-weight:500;border-radius:18px}
+.bub.think .tx::after{content:"";position:absolute;left:-14px;bottom:2px;width:10px;height:10px;border-radius:50%;background:#f1f3f5}
+
+/* 조작 */
+.ctl{position:fixed;top:14px;right:14px;z-index:70;display:flex;gap:6px;font:13px var(--malgun)}
+.ctl button{border:1px solid #ffffff33;background:#ffffff14;color:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit;backdrop-filter:blur(8px)}
+.ctl button:hover{background:#ffffff26}
+.chips{position:fixed;top:14px;left:14px;z-index:70;display:flex;gap:6px;font:12.5px var(--malgun)}
+.chips button{border:1px solid #ffffff2a;background:#00000040;color:#ddd;border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit}
+.chips button.on{background:#fff;color:#111;font-weight:700}
+.note{position:fixed;left:14px;bottom:12px;z-index:70;font:11.5px var(--malgun);color:#ffffff80;max-width:420px}
+</style>
+</head>
+<body>
+<div class="room">
+  <div class="desk"></div>
+  <div class="rig" id="rig">
+    <div class="monitor" id="monitor">
+      <div class="bezel"><div class="screen" id="screen">
+        <div id="scr">
+          <div class="chrome"><div class="tab">🗂 업무포털 메인</div><div class="tab" style="font-weight:600">📄 에듀파인</div><div class="tab off">+</div></div>
+          <div class="addr"><span>←</span><span>→</span><span>⟳</span><span class="u">🔒 edufine.5e.ai.kr/main.do</span><span>☆</span></div>
+          <div class="ew-top">
+            <div class="ew-logo">에듀파인</div><div class="ew-time">39:36<b>연장</b></div>
+            <div class="ew-mid"><div class="box">통합검색</div><div class="cnt">결재(긴급) <i>1</i>(0) | 공람 71 | 문서진행 3 | 발송대기 0 | 메모(긴급) 0(0) | 메일 64</div></div>
+            <div style="border:1px solid #888;padding:4px 10px;font-size:13px">○○중학교[원소속] ▾</div><span style="font:14px var(--malgun)">선생님</span>
+          </div>
+          <div class="ew-nav"><div class="home">업무관리 <span style="border:0;padding:0">+</span></div><span>문서관리</span><span>메모관리</span><span>과제관리</span><span>업무인계인수</span><span>업무지원</span><span>내부메일</span></div>
+          <div class="ew-main">
+            <div class="ew-left"><div class="t2"><div class="on">업무메뉴</div><div>즐겨찾기</div></div><h3>문서관리</h3><ul><li class="on">기안 <span>⌄</span></li><li>결재 <span>›</span></li><li>공람 <span>›</span></li><li>발송함 <span>›</span></li><li>접수함 <span>›</span></li><li>내문서함 <span>›</span></li><li>문서함 <span>›</span></li><li>문서현황 <span>›</span></li></ul></div>
+            <div class="ew-c">
+              <div class="ew-path"><h2>결재대기</h2><span class="bc">( ○○중학교 / A00AAB0102001 )</span><span class="sp"></span><span style="font-size:13px;color:#555">⌂ &gt; 문서관리 &gt; 결재 &gt; 결재대기</span></div>
+              <div class="gbs"><span class="gb">문서의견</span><span class="gb">문서정보</span><span class="gb">연속결재</span><span class="gb">일괄결재</span><span class="gb">일괄과제결재</span><span class="gb">즐겨찾기</span><span class="gb" style="background:#1e3a5f">조회</span></div>
+              <div class="flt">제목 <i></i><span style="flex:1"></span>기안자(접수자) <i style="width:150px"></i></div>
+              <table class="lst">
+                <thead><tr><th style="width:4%">☐</th><th style="width:7%">상태</th><th style="width:7%">문서종류</th><th style="width:7%">문서유형</th><th style="width:8%">공개여부</th><th style="width:13%">문서번호</th><th>제목</th><th style="width:12%">기안(발송)부서</th><th style="width:8%">기안자</th><th style="width:12%">기안일시</th></tr></thead>
+                <tbody>
+                  <tr class="hot" id="row1"><td>☐</td><td>📨</td><td class="rv">수신</td><td>일반</td><td>공개</td><td>5E공문서-0001</td><td class="t"><span class="n">N</span>(안내) 「5E 공문서」 서비스 개시 안내</td><td>5E 공문서</td><td>박승연</td><td>2026-12-01 08:30</td></tr>
+                  <tr><td>☐</td><td>📨</td><td class="rv">수신</td><td>일반</td><td>부분공개</td><td>○○중학교-15237</td><td class="t">2026학년도 마무리 협의회</td><td>교무기획부</td><td>○○○</td><td>2026-11-30 16:20</td></tr>
+                  <tr><td>☐</td><td>📨</td><td class="rv">수신</td><td>일반</td><td>공개</td><td>○○중학교-15490</td><td class="t">집에 빨리 가기 위한 방법 공유</td><td>교무실</td><td>○○○</td><td>2026-11-30 17:58</td></tr>
+                  <tr><td>☐</td><td>✎</td><td>기안</td><td>일반</td><td>공개</td><td>○○중학교-14821</td><td class="t">2026학년도 교복데이 계획(안)</td><td>학생안전부</td><td>선생님</td><td>2026-11-04 16:10</td></tr>
+                  <tr><td>☐</td><td>✔</td><td>기안</td><td>일반</td><td>공개</td><td>○○중학교-15602</td><td class="t">2026학년도 학생회 보물찾기 운영 계획(안)</td><td>학생안전부</td><td>선생님</td><td>2026-11-30 17:40</td></tr>
+                </tbody>
+              </table>
+              <div style="display:flex;justify-content:space-between;background:#dfe9f5;padding:7px 10px;font-size:13px;margin-top:2px"><span>총 5건 / 조회 5건</span><span>« ‹ <b style="background:#1c7ed6;color:#fff;padding:0 7px">1</b> › » 　페이지당 30</span></div>
+            </div>
+            <div class="ew-r"><div class="ql">Quick Link</div><div>문서</div><div>메모</div><div>메일</div><div>설문</div></div>
+          </div>
+
+          <!-- 문서관리카드 -->
+          <div class="card" id="card">
+            <div class="card-t"><span>📝 문서관리카드</span><span style="font-weight:400">💾 🖨 닫기 ✕</span></div>
+            <div class="card-b"><span class="gb">개인정보필터</span><span class="gb">결재경로</span><span class="gb" style="background:#1e3a5f">문서처리</span><span class="gb">요약</span><span class="gb">의견조회</span><span class="gb">이력보기</span><span class="gb">본문복사</span></div>
+            <div class="card-tabs"><div>결재정보 📎3</div><div class="on">본문</div></div>
+            <div class="hwp">
+              <div class="hwp-m"><span>파일(F)</span><span>편집(E)</span><span>보기(U)</span><span>입력(R)</span><span>모양(J)</span><span>도구(K)</span><span>표(Q)</span><span>도움말(H)</span><span style="margin-left:auto;color:#888" id="docname">5E공문서-0001.hwpx</span></div>
+              <div class="hwp-a" id="hwpa"><div class="pages" id="pages">
+
+                <!-- 공문 -->
+                <div class="doc on" id="d-gong"><div class="page"><div class="gm">
+                  <p class="slogan">나를 귀찮게 하는 것들이, 모두 사라지기를</p>
+                  <div class="head"><span class="lg">5E</span><span class="org">5E 공문서</span><span class="catch"><b>바르게,</b><i>빠르게!</i></span></div>
+                  <div class="row"><span>수신</span><span>수신자 참조</span></div>
+                  <div class="row"><span>(경유)</span><span></span></div>
+                  <div class="row t"><span>제목</span><span>(안내) 「5E 공문서」 서비스 개시 안내</span></div>
+                  <p class="l1" id="g-rel">『1. 관련: 5E공문서-0001(2026. 11. 30.) <span class="q">「<span class="ph">스레드 글 원문 자리 — 보내 주시면 넣습니다</span>」</span></p>
+                  <p class="l1" id="g-2">2. 학교 공문서를 <b>우리 학교 양식 그대로</b> 작성하고 검토할 수 있는 「5E 공문서」 서비스를 다음과 같이 시작하오니, 귀교 선생님께 안내하여 주시기 바랍니다.</p>
+                  <p class="l2">가. 대상: 학교 문서를 쓰는 교원 누구나</p>
+                  <p class="l2">나. 작성 문서: 계획안, 공문(기안문 본문), 가정통신문, 회의록</p>
+                  <p class="l2" id="g-how">다. 이용 방법: [붙임 3] 신청서 작성 → 프롬프트 출력 → Claude에 붙여 넣기</p>
+                  <p class="l2">라. 유의 사항: 개인정보 자료는 넣지 않고, 만든 문서는 결재 전 한글에서 확인</p>
+                  <p class="l2 blue">※ [붙임 2] 생성형 AI 활용 윤리 점검표 참고</p>
+                  <p class="gband">각 학교에서는 업무에 참고하여 주시기 바랍니다.</p>
+                  <div class="attl"><span>붙임</span><span>1. 2026학년도 5E 공문서 활용 계획(안) 1부.<br>2. 생성형 AI 활용 공문서 작성 윤리 점검표 1부.<br>3. 공문서 작성 신청서 1부.  끝.』</span></div>
+                  <div class="sign" id="g-sign">5E 공문서장<svg class="seal" id="seal" viewBox="0 0 100 100" aria-label="직인"><defs><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.6"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 .85 1 1"/></feComponentTransfer></filter></defs><g filter="url(#ink)" fill="#d9232e"><rect x="4" y="4" width="92" height="92" rx="2" fill="none" stroke="#d9232e" stroke-width="5"/><text x="50" y="35" text-anchor="middle" font-family="HYPMokGak, HYGungSo, Batang, serif" font-size="25" font-weight="700" letter-spacing="-1">5E공</text><text x="50" y="62" text-anchor="middle" font-family="HYPMokGak, HYGungSo, Batang, serif" font-size="25" font-weight="700" letter-spacing="-1">문서장</text><text x="50" y="89" text-anchor="middle" font-family="HYPMokGak, HYGungSo, Batang, serif" font-size="25" font-weight="700" letter-spacing="-1">지인</text></g></svg></div>
+                  <div class="rcv"><span>수신자</span><span>전국 초·중·고등학교 교원</span></div>
+                  <div class="gbar"></div>
+                  <div class="appr" id="g-appr"><span>★교사</span><b>박승연</b><span style="margin-left:18px">전결</span><span>2026. 12. 1.</span></div>
+                  <div class="foot">
+                    <div>협조자</div>
+                    <div class="r"><span>시행 5E공문서-0001</span><span>( 2026. 12. 1. )</span><span>접수 어떤기관-0001</span><span>( 2026. 12. 1. )</span></div>
+                    <div class="r"><span>우 (0000)　서울특별시 마포구 성산동 어쩌구 저쩌구</span><span>/ https://www.5e.ai.kr/doc/</span></div>
+                    <div class="r"><span>전화 010-4917-4332</span><span>/전송</span><span>/github.com/seungyeon980808-pixel/school-gongmun-plugin</span><span>/공개</span></div>
+                  </div>
+                </div></div></div>
+
+                <!-- 계획안 -->
+                <div class="doc" id="d-plan"><div class="page"><div class="pl">
+                  <div class="tt">2026학년도 5E 공문서 활용 계획(안)</div>
+                  <div class="by">5E 공문서</div>
+                  <div class="sec"><span class="n">Ⅰ</span><span class="m">목 적</span></div>
+                  <ul><li>우리 학교 양식 그대로 공문서를 만들어 교사의 문서 작업 시간 단축</li><li>결재 전 점검으로 공문서의 정확성 확보</li></ul>
+                  <div class="sec"><span class="n">Ⅱ</span><span class="m">방 침</span></div>
+                  <ul class="o" id="p-rule"><li>우리 학교 양식의 사본에 쓰고, 원본 파일은 건드리지 않음</li><li>날짜·금액·인원·이름은 지어내지 않고 묻거나 ○○로 비워 둠</li><li>한글이 조판한 그대로 검토하고, 확정한 뒤에만 파일을 만듦</li><li class="cut" id="p-cut" style="position:relative"><span>모든 문서는 AI가 알아서 쓰고 바로 결재함</span><div class="memo" id="p-memo" style="top:-4px"><b>의견 · 방침 4</b>결재는 선생님이 합니다. 빼 주세요.</div></li></ul>
+                  <div class="sec"><span class="n">Ⅲ</span><span class="m">세부 추진 계획</span></div>
+                  <div class="sub"><span class="n">1</span><span class="m">추진 일정</span></div>
+                  <table id="p-sch"><thead><tr><th style="width:24%">일정</th><th>내용</th></tr></thead><tbody>
+                    <tr><td>11. 4.(수)</td><td class="l">첫 문서(교복데이 계획) 작성</td></tr>
+                    <tr><td>11. 27.(금)</td><td class="l">첫 공개(0.2) · 쪽수 맞추기(0.3)</td></tr>
+                    <tr><td>11. 30.(월)</td><td class="l">실전 시험(학생회 보물찾기 계획·가정통신문)</td></tr>
+                    <tr><td>12. 1.(화)</td><td class="l">서비스 개시(0.5) · 검토 화면 · 요청 만들기</td></tr></tbody></table>
+                  <div class="sub"><span class="n">2</span><span class="m">주요 기능</span></div>
+                  <table><thead><tr><th style="width:26%">기능</th><th>내용</th></tr></thead><tbody>
+                    <tr><td>시안 검토 화면</td><td class="l">한글이 조판한 그대로 보며 의견·두 번 눌러 고치기</td></tr>
+                    <tr><td>결재 전 자동 검사</td><td class="l">요일·금액·지난 문서 흔적·빈칸·편람 표기</td></tr>
+                    <tr><td>줄 다듬기·쪽수</td><td class="l">낱말 잘림 없이, 「2쪽으로」 하면 같은 비율로</td></tr>
+                    <tr><td>고정 사항·마감</td><td class="l">날짜·쪽수는 고정, 다 본 문단은 마감</td></tr></tbody></table>
+                  <div class="sec"><span class="n">Ⅳ</span><span class="m">소요 예산</span></div>
+                  <ul class="o"><li>총　　　 액: 금0원(금영원) ※ Claude 유료 요금제(Pro 이상) 별도</li></ul>
+                  <div class="sec"><span class="n">Ⅴ</span><span class="m">기대 효과</span></div>
+                  <ul><li>문서 작업 시간을 줄여 학생과 수업에 쓰는 시간 확대</li><li>편람에 맞는 정확한 공문서로 결재 반려 감소</li></ul>
+                </div></div></div>
+
+                <!-- 신청서 -->
+                <div class="doc" id="d-form"><div class="page"><div class="fm">
+                  <div class="hd"><span>■ 5E 공문서 이용 규칙 [별지 제1호서식] &lt;개정 2026. 12. 1.&gt;</span><span>(앞쪽)</span></div>
+                  <h2>공문서 작성 신청서</h2>
+                  <div class="mode"><span class="on" id="m-simple">간단히</span><span id="m-full">자세히</span></div>
+                  <p class="gd">※ [ ]에는 해당되는 곳에 √표를 합니다. *표는 꼭 적을 것, 나머지는 비우면 Claude가 묻습니다.</p>
+                  <table class="top"><tr class="hr"><th>접수번호</th><td>자동</td><th>접수일</th><td>2026. 12. 1.</td><th>처리기간</th><td>즉시</td></tr></table>
+                  <table class="bot">
+                    <tr><th class="sd" rowspan="2">신청인</th><th>학교·부서</th><td><span class="in" id="f-org" data-ph="예: ○○중학교 교무기획부"></span></td></tr>
+                    <tr><th>자료 폴더*</th><td><span class="in" id="f-dir" data-ph="예: 1222_마무리협의회"></span></td></tr>
+                    <tr><th class="sd" rowspan="3">신청 내용</th><th>문서 종류*</th><td class="ck" id="f-kind">[ ] 계획안　[ ] 공문　[ ] 가정통신문　[ ] 회의록</td></tr>
+                    <tr><th>제목*</th><td><span class="in" id="f-title" data-ph="예: 2026학년도 학생회 보물찾기 운영 계획(안)"></span></td></tr>
+                    <tr><th>한두 줄 설명</th><td><span class="in" id="f-brief" data-ph="일시·장소·대상 등 아는 것만. 모르면 Claude가 묻습니다."></span></td></tr>
+                    <tr><th class="sd">윤리</th><th>AI 사용 확인*</th><td class="ck" id="f-eth">[ ] 개인정보·민감 자료 없음<br>[ ] 결재 전 한글에서 직접 확인<br>[ ] 학교·교육청 AI 지침 확인</td></tr>
+                  </table>
+                  <p class="pl2">위와 같이 공문서 작성을 신청합니다.</p>
+                  <p class="dt">2026년 12월 1일</p>
+                  <p class="nm">신청인 <span id="f-sig" style="display:inline-block;min-width:170px;border-bottom:1px solid #111;text-align:center"></span> (서명 또는 인)</p>
+                  <p class="to">5E 공문서장 귀하</p>
+                  <span class="send" id="f-send">제출(발송)</span>
+                  <p class="size">210mm×297mm[백상지 80g/㎡]</p>
+                </div></div></div>
+
+              </div></div>
+            </div>
+            <div class="att" id="att"><div class="h"><b>첨부</b><span><span class="gb">파일읽기</span> <span class="gb">PC저장</span></span></div>
+              <table><tbody>
+                <tr id="a1"><td>☐</td><td><a>[붙임1] 2026학년도 5E 공문서 활용 계획(안).hwpx</a></td><td>48 KB</td><td>◉ 공개 ○ 비공개</td></tr>
+                <tr id="a2"><td>☐</td><td><a>[붙임2] 생성형 AI 활용 공문서 작성 윤리 점검표.hwpx</a></td><td>21 KB</td><td>◉ 공개 ○ 비공개</td></tr>
+                <tr id="a3"><td>☐</td><td><a>[붙임3] 공문서 작성 신청서(서식).hwpx</a></td><td>18 KB</td><td>◉ 공개 ○ 비공개</td></tr>
+              </tbody></table></div>
+          </div>
+
+          <div class="sendbox" id="sendbox"><div class="t">문서 발송</div><div class="b"><b id="sb-msg">발송 중…</b><div class="bar"><i id="sb-bar"></i></div><span id="sb-sub" style="color:#666">공문서 작성 신청서 → 5E 공문서장</span></div></div>
+          <div class="out" id="out"><div class="t"><span>출력물 · 프롬프트</span><span style="font-weight:400">접수번호 5E-1201-0417</span></div><div class="b">
+            <pre id="prompt">school-gongmun 스킬로 계획안을 만들어 줘. 먼저 시안으로 다듬고, 내가 「확정」이라고 하면 그때 한글(HWPX) 파일로 만들어 줘.
+
+[자료 폴더]
+- 지금 열린 폴더(「1222_마무리협의회」)가 작업 폴더야. …
+
+[내가 고른 것]
+- 만들 문서: 계획안
+- 제목: 2026학년도 마무리 협의회 운영 계획(안)
+- 학교·부서: ○○중학교 교무기획부
+- 설명: 12. 22.(화) 15:00 시청각실, 전 교원
+
+[AI 사용 윤리 · 신청인이 확인함]
+- 개인정보가 보이면 옮기지 말고 먼저 알려 줘. …
+
+[진행 방식]
+1. 양식 사본으로 작업본 … 5. 확정하면 한글 파일 하나로 저장</pre>
+            <span class="cp" id="copybtn">복사하기</span> <span style="margin-left:10px;color:#555">→ Claude 데스크톱 앱 Code 탭에 붙여 넣기</span>
+            <p class="last">이제 퇴근하세요.</p>
+          </div></div>
+
+          <svg class="cursor" id="cur" viewBox="0 0 24 24"><path d="M4 2.5l0 17.2 4.3-4.1 2.9 6.6 2.7-1.2-2.9-6.5 6-.4z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="glare"></div>
+      </div><span class="led"></span></div>
+      <div class="neck"></div><div class="base"></div>
+    </div>
+  </div>
+</div>
+
+<div class="talk" id="talk"></div>
+<div class="chips" id="chips"><button data-sc="0" class="on">① 문서함</button><button data-sc="1">② 공문</button><button data-sc="2">③ 계획안</button><button data-sc="3">④ 신청서</button><button data-sc="4">⑤ 제출</button></div>
+<div class="ctl"><button id="bPlay">⏸ 멈춤</button><button id="bRe">⟲ 처음부터</button><button id="bSnd">🔇 소리</button></div>
+<p class="note">시안 · 실제 페이지에서는 공문·계획안 쪽을 한글로 조판한 그림으로 바꿉니다. 이름·전화번호는 공개 전에 다시 확인합니다.</p>
+
+<script>
+(function(){
+  var scr = document.getElementById('scr'), screen = document.getElementById('screen'), rig = document.getElementById('rig');
+  var cur = document.getElementById('cur'), talk = document.getElementById('talk');
+  var $ = function(id){ return document.getElementById(id) };
+  var S0 = 1, cam = {z:1, x:0, y:0};
+
+  /* ---------- 크기 맞추기 ---------- */
+  function fit(){ S0 = screen.clientWidth / 1600; scr.style.transform = 'scale(' + S0 + ')' }
+  addEventListener('resize', function(){ fit(); if (lastZoom) zoom(lastZoom, true) });
+  fit();
+
+  /* ---------- 카메라 ---------- */
+  var lastZoom = null;
+  function rectLocal(el){ var r = el.getBoundingClientRect(); return {x:(r.left - cam.x)/cam.z, y:(r.top - cam.y)/cam.z, w:r.width/cam.z, h:r.height/cam.z} }
+  function zoom(target, instant){
+    lastZoom = target;
+    var vw = innerWidth, vh = innerHeight, z, x, y;
+    if (target === 'all'){ z = 1; x = 0; y = 0 }
+    else {
+      var r = typeof target === 'string' ? rectLocal($(target)) : target;
+      z = Math.min(vw * .94 / r.w, vh * .86 / r.h, 4.2);
+      x = vw / 2 - (r.x + r.w / 2) * z; y = vh * .45 - (r.y + r.h / 2) * z;
+    }
+    cam = {z:z, x:x, y:y};
+    rig.style.transition = instant ? 'none' : '';
+    rig.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + z + ')';
+  }
+
+  /* ---------- 커서·딸깍 ---------- */
+  var cx = 800, cy = 600;
+  function scrPt(el, fx, fy){ var r = el.getBoundingClientRect(), s = scr.getBoundingClientRect(), k = s.width / 1600; return {x:(r.left - s.left + r.width * (fx == null ? .5 : fx)) / k, y:(r.top - s.top + r.height * (fy == null ? .5 : fy)) / k} }
+  function moveTo(el, fx, fy, ms){ var p = scrPt(el, fx, fy); cx = p.x; cy = p.y; cur.style.transitionDuration = (ms || 900) + 'ms'; cur.style.transform = 'translate(' + (cx - 4) + 'px,' + (cy - 2) + 'px)'; return wait(ms || 900) }
+  var actx = null, sound = false;
+  function clickSnd(){ if (!sound) return; try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); var t = actx.currentTime, b = actx.createBuffer(1, 800, actx.sampleRate), d = b.getChannelData(0); for (var i = 0; i < 800; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / 800, 6); var s = actx.createBufferSource(), g = actx.createGain(); g.gain.value = .5; s.buffer = b; s.connect(g).connect(actx.destination); s.start(t); var s2 = actx.createBufferSource(); s2.buffer = b; s2.connect(g); s2.start(t + .07) } catch (e) {} }
+  function click(){ var r = document.createElement('span'); r.className = 'ring'; r.style.left = cx + 'px'; r.style.top = cy + 'px'; scr.appendChild(r); setTimeout(function(){ r.remove() }, 600); clickSnd(); cur.style.transitionDuration = '80ms'; cur.style.transform = 'translate(' + (cx - 4) + 'px,' + (cy - 2) + 'px) scale(.85)'; return wait(120).then(function(){ cur.style.transform = 'translate(' + (cx - 4) + 'px,' + (cy - 2) + 'px)'; return wait(120) }) }
+
+  /* ---------- 말풍선 ---------- */
+  function say(text, think, ms){
+    var b = document.createElement('div'); b.className = 'bub' + (think ? ' think' : '');
+    b.innerHTML = '<span class="who">나</span><span class="tx">' + text + '</span>';
+    talk.appendChild(b); while (talk.children.length > 2) talk.firstChild.remove();
+    requestAnimationFrame(function(){ b.classList.add('on') });
+    return wait(ms || 1800);
+  }
+  function hush(){ talk.innerHTML = '' }
+
+  /* ---------- 진행(멈춤·처음부터) ---------- */
+  var gen = 0, paused = false, resumeFns = [];
+  function wait(ms){ var g = gen; return new Promise(function(res, rej){ var left = ms, t0 = Date.now(), id;
+    function go(){ t0 = Date.now(); id = setTimeout(function(){ if (g !== gen) return rej('stop'); if (paused){ resumeFns.push(go2) } else res() }, left) }
+    function go2(){ left = 0; go() }
+    if (paused) resumeFns.push(go); else go() }) }
+  function typeInto(el, text, cps){ var i = 0; el.classList.add('caret'); return (function step(){ if (i > text.length){ el.classList.remove('caret'); return Promise.resolve() } el.textContent = text.slice(0, i++); return wait(1000 / (cps || 22)).then(step) })() }
+  function scrollDoc(toEl, ms){ var pages = $('pages'), a = $('hwpa'); var top = toEl ? Math.max(0, toEl.getBoundingClientRect().top - pages.getBoundingClientRect().top - 80 * (scr.getBoundingClientRect().width / 1600) ) / (scr.getBoundingClientRect().width / 1600) : 0; pages.style.transitionDuration = (ms || 1100) + 'ms'; pages.style.transform = 'translateY(' + (-top) + 'px)'; return wait(ms || 1100) }
+
+  function reset(){
+    hush(); zoom('all', true); $('card').classList.remove('on'); $('sendbox').classList.remove('on'); $('out').classList.remove('on');
+    ['d-gong','d-plan','d-form'].forEach(function(id, i){ $(id).classList.toggle('on', i === 0) }); $('docname').textContent = '5E공문서-0001.hwpx';
+    $('pages').style.transitionDuration = '0ms'; $('pages').style.transform = 'none';
+    $('seal').classList.remove('on'); $('p-cut').classList.remove('x'); $('p-memo').classList.remove('on'); $('p-cut').style.display = '';
+    ['f-org','f-dir','f-title','f-brief','f-sig'].forEach(function(id){ $(id).textContent = '' });
+    $('f-kind').textContent = '[ ] 계획안　[ ] 공문　[ ] 가정통신문　[ ] 회의록'; $('f-eth').innerHTML = '[ ] 개인정보·민감 자료 없음<br>[ ] 결재 전 한글에서 직접 확인<br>[ ] 학교·교육청 AI 지침 확인';
+    $('sb-bar').style.width = '0'; $('sb-msg').textContent = '발송 중…';
+    document.querySelectorAll('.hover').forEach(function(x){ x.classList.remove('hover') });
+    cx = 1250; cy = 820; cur.style.transitionDuration = '0ms'; cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px)';
+  }
+  function chip(i){ document.querySelectorAll('#chips button').forEach(function(b, j){ b.classList.toggle('on', j === i) }) }
+
+  /* ---------- 장면 ---------- */
+  var SC = [
+    async function(){ chip(0);
+      await wait(700); await say('오늘도 공문 정리부터…', true, 1700);
+      zoom('screen'); await wait(1200);
+      await moveTo($('row1'), .45, .5, 1300); $('row1').classList.add('hover');
+      await say('「5E 공문서」…? 처음 보는 데서 왔네', true, 1500);
+      await click(); },
+    async function(){ chip(1);
+      $('row1').classList.remove('hover'); $('card').classList.add('on'); await wait(450);
+      zoom('hwpa'); await wait(1300);
+      await say('「나를 귀찮게 하는 것들이, 모두 사라지기를」… 뭐야 ㅋㅋ', false, 2300);
+      await scrollDoc($('g-rel'), 900); await say('관련 근거가… 스레드 글?', true, 1900);
+      await scrollDoc($('g-2'), 900); await say('공문서를 우리 학교 양식 그대로 써 준다고?', false, 2200);
+      await scrollDoc($('g-how'), 900); await say('신청서만 쓰면 된다는 거네', true, 1600);
+      await scrollDoc($('g-sign'), 1300); $('seal').classList.add('on'); clickSnd(); await wait(500);
+      await say('교사 박승연 전결… 선생님이 직접 만든 거구나', false, 2300); },
+    async function(){ chip(2);
+      zoom('card'); await wait(1200);
+      await moveTo($('a1').querySelector('a'), .4, .5, 1100); $('a1').classList.add('hover'); await click();
+      $('a1').classList.remove('hover'); $('d-gong').classList.remove('on'); $('d-plan').classList.add('on'); $('docname').textContent = '2026학년도 5E 공문서 활용 계획(안).hwpx';
+      $('pages').style.transitionDuration = '0ms'; $('pages').style.transform = 'none';
+      zoom('hwpa'); await wait(1300);
+      await say('오… 우리 학교 계획서 양식이랑 똑같네', false, 2100);
+      await scrollDoc($('p-rule'), 1000); $('p-memo').classList.add('on'); await wait(600);
+      await say('「AI가 알아서 결재」… 에 의견이 달렸네', true, 1500);
+      $('p-cut').classList.add('x'); await wait(900); $('p-memo').classList.remove('on'); await wait(400); $('p-cut').style.display = 'none';
+      await say('결재는 결국 내가 하는 거고. 맞지', false, 1800);
+      await scrollDoc($('p-sch'), 1000); await say('이번 주에 만든 거라고? 진짜 일정이네', true, 1900); },
+    async function(){ chip(3);
+      zoom('card'); await wait(1200);
+      await moveTo($('a3').querySelector('a'), .4, .5, 1100); $('a3').classList.add('hover'); await click();
+      $('a3').classList.remove('hover'); $('d-plan').classList.remove('on'); $('d-form').classList.add('on'); $('docname').textContent = '공문서 작성 신청서(서식).hwpx';
+      $('pages').style.transitionDuration = '0ms'; $('pages').style.transform = 'none';
+      zoom('hwpa'); await wait(1300);
+      await say('한번 써 볼까?', false, 1300);
+      await moveTo($('f-org'), .1, .5, 700); await click(); await typeInto($('f-org'), '○○중학교 교무기획부');
+      await moveTo($('f-dir'), .1, .5, 600); await click(); await typeInto($('f-dir'), '1222_마무리협의회');
+      await moveTo($('f-kind'), .05, .5, 600); await click(); $('f-kind').textContent = '[√] 계획안　[ ] 공문　[ ] 가정통신문　[ ] 회의록'; await wait(300);
+      await moveTo($('f-title'), .1, .5, 600); await click(); await typeInto($('f-title'), '2026학년도 마무리 협의회 운영 계획(안)');
+      await moveTo($('f-brief'), .1, .5, 600); await click(); await typeInto($('f-brief'), '12. 22.(화) 15:00 시청각실, 전 교원');
+      await say('나머지는 Claude가 물어본다니까', true, 1300);
+      await moveTo($('f-eth'), .05, .2, 600); await click(); $('f-eth').innerHTML = '[√] 개인정보·민감 자료 없음<br>[√] 결재 전 한글에서 직접 확인<br>[√] 학교·교육청 AI 지침 확인'; await wait(400);
+      await scrollDoc($('f-sig'), 800); $('f-sig').textContent = '○○○'; await wait(300); },
+    async function(){ chip(4);
+      await moveTo($('f-send'), .5, .5, 800); await click();
+      zoom('screen'); $('sendbox').classList.add('on'); await wait(300); $('sb-bar').style.width = '100%'; await wait(1500);
+      $('sb-msg').textContent = '접수 완료 · 5E-1201-0417'; await wait(900); $('sendbox').classList.remove('on');
+      $('out').classList.add('on'); await wait(500); zoom('out'); await wait(1300);
+      await say('이걸 복사해서 Claude한테 주면 끝이라고?', false, 2000);
+      await moveTo($('copybtn'), .5, .5, 900); await click(); await say('복사 완료.', true, 1100);
+      await say('…이제 퇴근해도 되겠다.', false, 2600); zoom('all'); }
+  ];
+  async function run(from){
+    var g = ++gen; paused = false; resumeFns = []; $('bPlay').textContent = '⏸ 멈춤';
+    reset(); fit();
+    try {
+      for (var i = 0; i < from; i++) await fast(i);
+      for (var k = from; k < SC.length; k++){ if (g !== gen) return; await SC[k]() }
+    } catch (e) { if (e !== 'stop') console.error(e) }
+  }
+  // 앞 장면 건너뛰기: 상태만 맞춘다
+  async function fast(i){
+    if (i === 0){ zoom('screen', true) }
+    if (i === 1){ $('card').classList.add('on'); $('seal').classList.add('on') }
+    if (i === 2){ $('d-gong').classList.remove('on'); $('d-plan').classList.add('on'); $('p-cut').style.display = 'none'; $('docname').textContent = '2026학년도 5E 공문서 활용 계획(안).hwpx' }
+    if (i === 3){ $('d-plan').classList.remove('on'); $('d-form').classList.add('on'); $('f-org').textContent = '○○중학교 교무기획부'; $('f-dir').textContent = '1222_마무리협의회'; $('f-title').textContent = '2026학년도 마무리 협의회 운영 계획(안)'; $('f-brief').textContent = '12. 22.(화) 15:00 시청각실, 전 교원'; $('f-kind').textContent = '[√] 계획안　[ ] 공문　[ ] 가정통신문　[ ] 회의록'; $('f-eth').innerHTML = '[√] 개인정보·민감 자료 없음<br>[√] 결재 전 한글에서 직접 확인<br>[√] 학교·교육청 AI 지침 확인'; $('f-sig').textContent = '○○○'; zoom('hwpa', true) }
+  }
+  $('bPlay').onclick = function(){ paused = !paused; this.textContent = paused ? '▶ 이어서' : '⏸ 멈춤'; rig.style.transition = paused ? 'none' : ''; if (!paused){ var f = resumeFns; resumeFns = []; f.forEach(function(fn){ fn() }) } };
+  $('bRe').onclick = function(){ run(0) };
+  $('bSnd').onclick = function(){ sound = !sound; this.textContent = sound ? '🔈 소리 켬' : '🔇 소리'; if (sound) clickSnd() };
+  document.querySelectorAll('#chips button').forEach(function(b){ b.onclick = function(){ run(+b.dataset.sc) } });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function(){ setTimeout(function(){ run(0) }, 300) });
+})();
+</script>
+
+</body>
+</html>

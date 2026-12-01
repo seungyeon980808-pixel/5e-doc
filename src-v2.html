@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5E 공문서 — 우리 학교 양식 그대로</title>
+<meta name="description" content="5E 공문서. 몇 가지만 답하면 계획안·공문·가정통신문·회의록을 우리 학교 한글 양식 그대로 채워 드립니다.">
+<meta property="og:title" content="5E 공문서"><meta property="og:description" content="몇 가지만 답하면, 우리 학교 양식 그대로. 한글 파일 하나로.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f4f4f4;--ink:#111;--ink-soft:#555;--ink-faint:#999;--line:#1111111a;--line-strong:#1111112b;--hl:#2f6fde;
+  --f:"Pretendard Variable",Pretendard,system-ui,sans-serif;--ser:Gelasio,'Noto Serif KR',serif;--kser:'Noto Serif KR',serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --gutter:clamp(16px,4vw,48px);--ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:100%;max-width:calc(1120px + 2*var(--gutter));padding-inline:var(--gutter);margin-inline:auto}
+.logo5e{display:inline-block;height:.8725em;width:1.36em;vertical-align:-.12em;fill:currentColor;overflow:visible}
+
+/* 메뉴 */
+.nav{position:fixed;top:12px;left:0;right:0;z-index:50;padding-inline:var(--gutter)}
+.nav__in{display:flex;align-items:center;gap:16px;max-width:1120px;height:52px;margin:0 auto;padding:0 8px 0 18px;border:1px solid var(--line-strong);border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;font-size:1.25rem;white-space:nowrap}
+.brand small{font-family:var(--kser);font-size:.8rem;font-weight:500;color:var(--ink-soft)}
+.nav__links{display:flex;gap:2px;margin:0 auto;padding:0;list-style:none}
+.nav__links a{display:block;padding:6px 11px;font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);text-decoration:none}
+.nav__links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;font:600 .9rem/1 var(--f);text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.btn--primary{background:var(--ink);color:#fff}
+.btn--primary:hover{background:#333}
+.btn--line{border-color:var(--line-strong);background:#fff}
+.btn--line:hover{border-color:var(--ink)}
+.btn--sm{height:36px;padding:0 15px;font-size:.8125rem}
+
+/* ===== 스크롤로 채워지는 공문서 ===== */
+.story{position:relative;height:460vh}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(32px,6vw,96px);max-width:calc(1120px + 2*var(--gutter));margin:0 auto;padding:84px var(--gutter) 28px}
+.copy{position:relative;height:min(380px,60vh)}
+.say{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease);pointer-events:none}
+.say.on{opacity:1;transform:none;pointer-events:auto}
+.say h1,.say h2{margin:0;font-family:var(--kser);font-weight:500;letter-spacing:-.03em;line-height:1.24;text-wrap:balance}
+.say h1{font-size:clamp(2.1rem,1.2rem + 3vw,3.6rem)}
+.say h2{font-size:clamp(1.8rem,1.1rem + 2.2vw,2.8rem)}
+.say .soft{font-weight:300;color:var(--ink-faint)}
+.say p{margin:18px 0 0;max-width:27rem;color:var(--ink-soft);font-size:1.0625rem;line-height:1.65}
+.say .k{display:flex;align-items:center;gap:10px;margin:0 0 18px;font-family:var(--ser);font-style:italic;font-size:.82rem;color:var(--ink-faint)}
+.say .k b{font-family:var(--mono);font-style:normal;font-weight:400;color:var(--ink)}
+.say .k i{width:28px;height:1px;background:var(--ink)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.scrollhint{display:flex;align-items:center;gap:10px;margin-top:34px;font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);letter-spacing:.04em}
+.scrollhint i{width:1px;height:28px;background:linear-gradient(var(--ink),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* 진행 표시 */
+.prog{position:absolute;left:var(--gutter);bottom:28px;display:flex;gap:6px;list-style:none;margin:0;padding:0}
+.prog li{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;color:var(--ink-faint);transition:color .3s}
+.prog li+li::before{content:"";width:18px;height:1px;background:var(--line-strong)}
+.prog li.on{color:var(--ink)}
+
+/* 종이 */
+.paper{position:relative;height:min(calc(100svh - 130px),880px);aspect-ratio:1190/1682;background:#fff;box-shadow:0 1px 2px #0000001a,0 40px 80px -40px #00000059,0 18px 30px -24px #00000033}
+.paper img{position:absolute;inset:0;width:100%;height:100%}
+.paper .tpl{filter:blur(calc(var(--blur,10) * 1px));opacity:var(--tplo,.45)}
+.paper .full{-webkit-mask-image:linear-gradient(#000 0,#000 calc(var(--f,0%) - 3%),transparent calc(var(--f,0%) + 1.5%));mask-image:linear-gradient(#000 0,#000 calc(var(--f,0%) - 3%),transparent calc(var(--f,0%) + 1.5%))}
+.pen{position:absolute;left:8%;right:8%;top:var(--f,0%);height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,var(--hl) 20%,var(--hl) 80%,transparent);opacity:var(--peno,0);box-shadow:0 0 14px 2px #2f6fde55;transition:opacity .3s}
+/* 검토 표시(03) */
+.note{position:absolute;left:calc(100% + 16px);width:130px;padding:8px 11px;border-radius:10px;background:#fff;border:1px solid #2f6fde55;box-shadow:0 12px 28px -14px #0006;font-size:12.5px;line-height:1.45;opacity:0;transform:translateX(-8px);transition:all .5s var(--ease)}
+.note b{display:block;font-weight:600;color:var(--hl);font-size:11px;margin-bottom:2px}
+.note::before{content:"";position:absolute;right:100%;top:50%;width:16px;height:1px;background:#2f6fde88}
+.note.n1{top:35.6%}
+.note.n2{top:53.6%}
+@media (max-width:1320px){.note{display:none}}
+.mark{position:absolute;border:1.5px solid var(--hl);background:#2f6fde12;border-radius:3px;opacity:0;transition:opacity .4s}
+.mark.m1{left:13%;top:35.2%;width:74%;height:6.6%}
+.mark.m2{left:15.5%;top:54.9%;width:54%;height:2.5%}
+.r3 .note,.r3 .mark{opacity:1;transform:none}
+/* 한글 파일(04) */
+.file{position:absolute;left:50%;bottom:-26px;transform:translate(-50%,14px);display:flex;align-items:center;gap:12px;padding:12px 16px;background:#fff;border:1px solid var(--line-strong);border-radius:12px;box-shadow:0 24px 44px -20px #0007;font-size:clamp(11px,1.6vh,13.5px);white-space:nowrap;opacity:0;transition:all .6s var(--ease)}
+.file .ic{display:grid;place-items:center;width:2.4em;height:2.9em;border-radius:3px;background:var(--hl);color:#fff;font:700 .62em/1 var(--f)}
+.file small{display:block;color:var(--ink-faint)}
+.r4 .file{opacity:1;transform:translate(-50%,0)}
+.paper .stamp{position:absolute;top:-14px;right:-14px;font-family:var(--mono);font-size:11px;padding:4px 9px;border-radius:999px;background:var(--ink);color:#fff;opacity:0;transition:opacity .4s}
+.r4 .stamp{opacity:1}
+
+/* ===== 한눈에 ===== */
+.points{padding:14vh 0 10vh}
+.points h2,.start h2{margin:0 0 clamp(28px,4vw,48px);font-family:var(--kser);font-weight:500;font-size:clamp(1.6rem,1.1rem + 1.6vw,2.3rem);letter-spacing:-.03em;line-height:1.3}
+.points h2 .soft,.start h2 .soft{font-weight:300;color:var(--ink-faint)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.pt{padding:22px 22px 26px 0;border-bottom:1px solid var(--line)}
+.pt+.pt{padding-left:22px;border-left:1px solid var(--line)}
+.pt .n{font-family:var(--mono);font-size:.72rem;color:var(--ink-faint)}
+.pt h3{margin:10px 0 8px;font-size:1.05rem;font-weight:600}
+.pt p{margin:0;font-size:.9rem;color:var(--ink-soft);line-height:1.65}
+.pt code{font-family:var(--mono);font-size:.8em;color:var(--ink)}
+.shot{margin:clamp(40px,6vw,72px) 0 0;background:#fff;padding:clamp(10px,1.6vw,22px);border:1px solid #11111124;box-shadow:0 50px 70px -46px #0000003d}
+.shot img{width:100%;box-shadow:0 0 0 1px #00000014}
+.shot figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-family:var(--kser);font-size:14px}
+.shot figcaption span{font:400 10.5px/1.6 var(--mono);color:var(--ink-faint);letter-spacing:.04em}
+
+/* ===== 시작하기 ===== */
+.start{padding:10vh 0 14vh}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);counter-reset:s}
+.how li{counter-increment:s;padding:22px 22px 24px 0;border-bottom:1px solid var(--line)}
+.how li+li{padding-left:22px;border-left:1px solid var(--line)}
+.how li::before{content:counter(s,decimal-leading-zero);display:block;font-family:var(--mono);font-size:.72rem;color:var(--ink-faint);margin-bottom:10px}
+.how b{display:block;font-size:1.02rem;font-weight:600}
+.how p{margin:6px 0 0;font-size:.9rem;color:var(--ink-soft)}
+.start .cta{margin-top:30px}
+.meta{margin-top:26px;font-size:.84rem;color:var(--ink-soft);line-height:1.8}
+.meta b{color:var(--ink);font-weight:600}
+footer{border-top:1px solid var(--line);padding:30px var(--gutter) 40px;text-align:center;color:var(--ink-faint);font-size:.8rem}
+footer .logo5e{font-size:1.3rem;color:var(--ink)}
+footer p{margin:8px 0 0}
+
+.rise{opacity:0;transform:translateY(20px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rise.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .nav__links{display:none}
+  .nav__in{justify-content:space-between}
+  .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;justify-items:center;gap:14px;padding:80px var(--gutter) 18px}
+  .copy{height:auto;min-height:172px;width:100%}
+  .say{justify-content:flex-start}
+  .say h1{font-size:clamp(1.7rem,7vw,2.2rem)}
+  .say h2{font-size:clamp(1.4rem,6vw,1.8rem)}
+  .say p{font-size:.92rem;margin-top:10px}
+  .say .k{margin-bottom:10px}
+  .cta{margin-top:16px}
+  .scrollhint,.prog{display:none}
+  .paper{height:auto;width:min(100%,calc((100svh - 300px) * 1190 / 1682));align-self:start}
+  .note{display:none}
+  .grid{grid-template-columns:1fr 1fr}
+  .pt:nth-child(3){padding-left:0;border-left:0}
+  .how{grid-template-columns:1fr}
+  .how li+li{padding-left:0;border-left:0}
+}
+@media (max-width:560px){
+  .brand small{display:none}
+  .grid{grid-template-columns:1fr}
+  .pt,.pt+.pt{padding-left:0;border-left:0}
+  .shot figcaption{flex-direction:column;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+  .rise{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__in">
+    <a class="brand" href="#top" aria-label="5E 공문서">__LOGO__<small>공문서</small></a>
+    <ul class="nav__links">
+      <li><a href="#story">how</a></li>
+      <li><a href="#points">features</a></li>
+      <li><a href="#start">start</a></li>
+    </ul>
+    <a class="btn btn--primary btn--sm" href="https://seungyeon980808-pixel.github.io/school-gongmun-plugin/">시작하기</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 스크롤할수록 공문서가 채워진다: 흐린 양식 → 또렷한 빈 양식 → 위에서부터 내용이 채워짐 → 검토 → 한글 파일 -->
+<section class="story" id="story">
+  <div class="pin" id="pin">
+    <div class="copy">
+      <div class="say on" data-i="0">
+        <h1>몇 가지만 답하면,<br><span class="soft">우리 학교 양식 그대로.</span></h1>
+        <p>계획안 · 공문 · 가정통신문 · 회의록을 학교 한글 양식에 채워 한글 파일 하나로 드립니다.</p>
+        <div class="cta"><a class="btn btn--primary" href="https://seungyeon980808-pixel.github.io/school-gongmun-plugin/">공문서 만들기 시작 →</a></div>
+        <div class="scrollhint"><i></i>scroll</div>
+      </div>
+      <div class="say" data-i="1">
+        <p class="k"><b>01</b><i></i>양식</p>
+        <h2>새로 만들지 않습니다.<br><span class="soft">전에 쓴 양식을 엽니다.</span></h2>
+        <p>제목 띠, 상자, 표, 글꼴은 그대로. 원본은 건드리지 않고 사본에 씁니다.</p>
+      </div>
+      <div class="say" data-i="2">
+        <p class="k"><b>02</b><i></i>질문 · 작성</p>
+        <h2>빠진 것만 묻고,<br><span class="soft">지어내지 않습니다.</span></h2>
+        <p>일시 · 장소 · 대상 · 예산을 묻고 채웁니다. 모르는 값은 ○○로 비워 둡니다.</p>
+      </div>
+      <div class="say" data-i="3">
+        <p class="k"><b>03</b><i></i>검토</p>
+        <h2>한글이 짠 그대로 보며,<br><span class="soft">눌러서 고칩니다.</span></h2>
+        <p>문단마다 의견을 남기고, 두 번 눌러 바로 고칩니다. 날짜·쪽수처럼 지킬 값은 고정합니다.</p>
+      </div>
+      <div class="say" data-i="4">
+        <p class="k"><b>04</b><i></i>한글 파일</p>
+        <h2>확정하면,<br><span class="soft">한글 파일 하나.</span></h2>
+        <p>줄 끝 낱말 잘림과 쪽수까지 맞춰 .hwpx로 저장합니다.</p>
+        <div class="cta"><a class="btn btn--primary" href="https://seungyeon980808-pixel.github.io/school-gongmun-plugin/">공문서 만들기 시작 →</a></div>
+      </div>
+    </div>
+    <div class="paper" id="paper" role="img" aria-label="빈 학교 양식이 스크롤에 따라 학생회 보물찾기 운영 계획(안)으로 채워지는 모습">
+      <img class="tpl" src="img/tpl-p1.webp" alt="" width="1190" height="1682">
+      <img class="full" src="img/plan-p1.webp" alt="" width="1190" height="1682">
+      <div class="pen"></div>
+      <div class="mark m1"></div><div class="mark m2"></div>
+      <div class="note n1"><b>의견</b>방침을 2개로 줄여 줘</div>
+      <div class="note n2"><b>고정</b>2026. 12. 18.(금)</div>
+      <span class="stamp">한글 조판</span>
+      <div class="file"><span class="ic">HWPX</span><span>2026학년도 학생회 보물찾기 운영 계획(안).hwpx<small>한글 2쪽 · 작업 폴더에 저장</small></span></div>
+    </div>
+    <ol class="prog" aria-hidden="true"><li>양식</li><li>질문</li><li>검토</li><li>한글</li></ol>
+  </div>
+</section>
+
+<!-- 한눈에 -->
+<section class="wrap points" id="points">
+  <h2 class="rise">결재 올리기 전까지,<br><span class="soft">챙겨야 할 것을 대신 챙깁니다.</span></h2>
+  <div class="grid rise">
+    <div class="pt"><span class="n">01</span><h3>편람 표기</h3><p><code>2026. 12. 18.(금)</code> · <code>금400,000원(금사십만원)</code> · 붙임 … 끝.</p></div>
+    <div class="pt"><span class="n">02</span><h3>결재 전 점검</h3><p>요일, 예산 합계, 지난 문서에 남은 날짜·행사명, 빈칸(○○).</p></div>
+    <div class="pt"><span class="n">03</span><h3>줄 다듬기 · 쪽수</h3><p>낱말이 줄 끝에서 잘리지 않게. 「2쪽으로」 하면 전체를 같은 비율로.</p></div>
+    <div class="pt"><span class="n">04</span><h3>고정 · 마감</h3><p>날짜·쪽수는 고정, 다 본 문단은 마감. 다음 판에서도 그대로.</p></div>
+  </div>
+  <figure class="shot rise">
+    <img src="img/review-comment.webp" alt="검토 화면: 왼쪽은 한글이 조판한 계획안, 오른쪽은 고정 사항과 문단별 의견" loading="lazy" width="2000" height="1250">
+    <figcaption>검토 화면 — 왼쪽은 한글이 짠 시안, 오른쪽은 문단별 의견<span>실제 화면 · 학교명은 ○○로 가림</span></figcaption>
+  </figure>
+</section>
+
+<!-- 시작하기 -->
+<section class="wrap start" id="start">
+  <h2 class="rise">3분이면<br><span class="soft">첫 문서가 시작됩니다.</span></h2>
+  <ol class="how rise">
+    <li><b>요청 만들기</b><p>공문서 만들기 페이지에서 코스를 고르고 자료 폴더를 연결합니다.</p></li>
+    <li><b>Claude Code에 붙여 넣기</b><p>Claude 데스크톱 앱 Code 탭에서 그 폴더를 열고 붙여 넣습니다.</p></li>
+    <li><b>검토하고 확정</b><p>검토 화면에서 고친 뒤 확정하면 폴더에 한글 파일이 생깁니다.</p></li>
+  </ol>
+  <div class="cta rise">
+    <a class="btn btn--primary" href="https://seungyeon980808-pixel.github.io/school-gongmun-plugin/">공문서 만들기 시작 →</a>
+    <a class="btn btn--line" href="https://github.com/seungyeon980808-pixel/school-gongmun-plugin">GitHub</a>
+  </div>
+  <p class="meta rise"><b>준비물</b> Windows · Claude 유료 요금제(Pro 이상) · 한컴오피스 한글(있으면 쪽수까지 정확히)<br>
+  <b>알아 두세요</b> 만든 문서는 초안입니다. 결재 전에 한글에서 확인해 주세요. Claude가 읽는 파일은 AI 서비스로 전송되니 학생 개인정보는 폴더에 넣지 마세요.</p>
+</section>
+
+</main>
+
+<footer>
+  __LOGO__
+  <p>5E 공문서 · 계획안 · 공문 · 가정통신문 · 회의록 · MIT</p>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var story = document.getElementById('story'), paper = document.getElementById('paper');
+  var says = [].slice.call(document.querySelectorAll('.say')), prog = [].slice.call(document.querySelectorAll('.prog li'));
+  // 구간: 0 첫 화면(흐림) · 1 양식(또렷해짐) · 2 채우기 · 3 검토 · 4 한글 파일
+  var CUT = [0, .1, .26, .62, .84];
+  function clamp(x){ return x < 0 ? 0 : x > 1 ? 1 : x }
+  function map(p, a, b){ return clamp((p - a) / (b - a)) }
+  var last = -1, ticking = false;
+  function frame(){
+    ticking = false;
+    var r = story.getBoundingClientRect(), span = story.offsetHeight - innerHeight;
+    var p = reduce ? 1 : clamp(-r.top / span);
+    var clear = map(p, .06, .24);                 // 흐림 → 또렷
+    var fill = map(p, .28, .80);                  // 위에서부터 채움
+    paper.style.setProperty('--blur', (10 * (1 - clear)).toFixed(2));
+    paper.style.setProperty('--tplo', (.45 + .55 * clear).toFixed(3));
+    // 본문은 쪽의 약 9%~91% 사이에 있다
+    paper.style.setProperty('--f', (fill <= 0 ? 0 : 7 + fill * 86).toFixed(2) + '%');
+    paper.style.setProperty('--peno', fill > 0 && fill < 1 ? 1 : 0);
+    var i = 0; for (var k = 0; k < CUT.length; k++) if (p >= CUT[k]) i = k;
+    if (i !== last){
+      last = i;
+      says.forEach(function(s, j){ s.classList.toggle('on', j === i) });
+      prog.forEach(function(li, j){ li.classList.toggle('on', j < i) });
+      paper.classList.toggle('r3', i === 3);
+      paper.classList.toggle('r4', i === 4);
+    }
+  }
+  addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(frame) } }, {passive:true});
+  addEventListener('resize', frame);
+  frame();
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target) } }) }, {rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rise').forEach(function(el){ io.observe(el) });
+})();
+</script>
+</body>
+</html>

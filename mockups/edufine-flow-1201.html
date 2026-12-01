@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5E 공문서 입문 흐름 · 문구 시안</title>
+<style>
+/* ===== 한글·윈도 글꼴(설치된 것 먼저) ===== */
+:root{
+  --gulim:Gulim,'굴림',Dotum,'돋움','Apple SD Gothic Neo',sans-serif;
+  --dotum:Dotum,'돋움',Gulim,'Apple SD Gothic Neo',sans-serif;
+  --malgun:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo',sans-serif;
+  --batang:Batang,'바탕','HCR Batang',serif;
+  --human:'휴먼명조','HCR Batang',Batang,serif;
+  --hyhead:'HYHeadLine','HY헤드라인M','Malgun Gothic',sans-serif;
+  --hygo:'HYGothic','HY중고딕','Malgun Gothic',sans-serif;
+}
+/* ===== 직접 쓰는 칸 ===== */
+[data-slot]{outline:1px dashed transparent;outline-offset:2px;border-radius:2px;transition:outline-color .2s,background .2s;cursor:text}
+.slotmode [data-slot]{outline-color:#f59f00aa;background:#fff9db8c}
+.slotmode [data-slot].star{outline-color:#e8590c;background:#ffe8cc99}
+[data-slot]:focus{outline:2px solid #1c7ed6!important;background:#e7f5ff!important}
+[data-slot].changed{box-shadow:inset 0 -2px 0 #37b24d}
+.slottip{position:fixed;z-index:2147483000;background:#212529;color:#fff;font:12px/1.4 var(--malgun);padding:5px 9px;border-radius:5px;pointer-events:none;max-width:320px}
+.slottip b{color:#ffd43b;margin-right:6px}
+.slotbar{position:fixed;top:10px;right:12px;z-index:2147483000;display:flex;gap:6px;font:13px/1 var(--malgun)}
+.slotbar button{border:1px solid #adb5bd;background:#fff;border-radius:6px;padding:8px 11px;cursor:pointer;font:inherit;box-shadow:0 4px 12px -6px #0005}
+.slotbar button.pri{background:#e8590c;border-color:#e8590c;color:#fff;font-weight:700}
+.slotbar button.on{background:#fff4e6;border-color:#e8590c;color:#d9480f;font-weight:700}
+
+/* ===== 업무관리 화면(배치·색만 참고, 이름·로고는 5E) ===== */
+.ew{font:13px/1.4 var(--dotum);color:#222;background:#fff;border:1px solid #bbb;min-width:1100px}
+.ew-top{display:flex;align-items:center;gap:18px;height:66px;padding:0 14px;border-bottom:1px solid #ddd}
+.ew-logo{font:900 26px/1 var(--malgun);letter-spacing:-1px;color:#1c4fa0;display:flex;align-items:baseline;gap:6px}
+.ew-logo i{font-style:italic;font-family:Georgia,serif;color:#d6336c}
+.ew-time{font-size:11px;color:#555}.ew-time b{background:#2b8a3e;color:#fff;padding:1px 4px;border-radius:2px;font-weight:400;margin-left:4px}
+.ew-search{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1}
+.ew-search .box{width:420px;height:24px;border:1px solid #bbb;background:#f6f6f6;font-size:12px;color:#888;padding:4px 8px}
+.ew-counts{font-size:13px;color:#333}.ew-counts b{color:#1c4fa0}
+.ew-org{border:1px solid #888;padding:3px 8px;font-size:12px}
+.ew-nav{display:flex;height:40px;background:#1e1e1e;color:#fff;font:700 16px/40px var(--malgun)}
+.ew-nav .home{width:290px;background:#2f7fd8;padding:0 20px;display:flex;justify-content:space-between}
+.ew-nav span{padding:0 22px;border-right:1px solid #444}
+.ew-main{display:grid;grid-template-columns:290px 1fr 110px;min-height:520px}
+.ew-left{border-right:1px solid #ccc;background:#fafafa;display:flex;flex-direction:column}
+.ew-left .tabs2{display:flex}.ew-left .tabs2 div{flex:1;text-align:center;padding:11px 0;font:700 14px var(--malgun);background:#e9e9e9;color:#666}.ew-left .tabs2 div.on{background:#1e3a5f;color:#fff}
+.ew-left h3{margin:0;text-align:center;font:700 18px/56px var(--malgun);border-bottom:3px solid #2f7fd8;width:60%;margin:0 auto}
+.ew-left ul{list-style:none;margin:0;padding:0}
+.ew-left li{padding:11px 30px;border-bottom:1px solid #ddd;font:15px var(--malgun);display:flex;justify-content:space-between;color:#333;background:#fff}
+.ew-left li.on{background:#eef3fb;font-weight:700}
+.ew-left .news{margin-top:auto;border-top:4px solid #a9d18e;background:#f4f9ee;padding:10px 18px;font:700 13px/2.2 var(--malgun)}
+.ew-center{padding:14px 18px;background:#fff}
+.ew-path{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #ddd;padding-bottom:8px}
+.ew-path h2{margin:0;font:700 18px var(--malgun)}.ew-path .bc{color:#1c7ed6;font-size:13px}.ew-path .sp{flex:1}
+.ew-greens{display:flex;gap:5px;justify-content:flex-end;margin:10px 0}
+.gbtn{background:#2f8a1e;color:#fff;font:700 12px/1 var(--malgun);padding:7px 10px;border:0;cursor:default}
+.ew-filter{border:1px solid #8bc34a;background:#f7fbef;padding:10px 14px;display:flex;gap:16px;align-items:center;font-size:13px;margin-bottom:14px}
+.ew-filter .in{width:200px;height:22px;border:1px solid #bbb;background:#fff}
+.ew-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.ew-tbl th{background:#555;color:#fff;font-weight:700;padding:9px 6px;border-right:1px solid #777}
+.ew-tbl td{border-bottom:1px solid #ddd;padding:9px 6px;text-align:center}
+.ew-tbl td.t{text-align:left;color:#2f8a1e}
+.ew-tbl tr.hot td{background:#fffbe6}
+.ew-tbl tr.hot td.t{font-weight:700;color:#1b5e20;cursor:pointer;text-decoration:underline}
+.ew-tbl .recv{color:#c2255c}
+.ew-tbl .new{display:inline-block;background:#2f8a1e;color:#fff;font:700 10px/14px var(--malgun);padding:0 4px;margin-right:5px}
+.ew-tbl .rej{color:#c92a2a;font-size:12px}
+.ew-foot{display:flex;justify-content:space-between;background:#dfe9f5;padding:6px 10px;font-size:13px}
+.ew-right{background:#1e2a3a;color:#fff;text-align:center;font:13px/2.3 var(--malgun)}
+.ew-right .ql{background:#2f7fd8;font:700 15px/40px var(--malgun)}
+.ew-right .sec{color:#4dabf7;font-weight:700;margin-top:10px}
+.ew-bottom{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#555;border-top:1px solid #ddd;padding:8px 14px}
+
+/* 문서관리카드 창 */
+.card{font:13px/1.4 var(--malgun);border:1px solid #888;background:#f5f5f5;box-shadow:0 20px 50px -20px #0007;max-width:1120px;margin:0 auto}
+.card-t{display:flex;justify-content:space-between;align-items:center;background:#2c82c9;color:#fff;font-weight:700;padding:8px 12px}
+.card-t .x{font-weight:400}
+.card-bt{display:flex;justify-content:flex-end;gap:4px;padding:10px 12px 6px;flex-wrap:wrap}
+.card-tabs{display:flex;padding:0 12px;border-bottom:2px solid #1e3a5f}
+.card-tabs div{padding:8px 18px;background:#e9ecef;border:1px solid #ccc;border-bottom:0;margin-right:2px;color:#333}
+.card-tabs div.on{background:#1e3a5f;color:#fff;font-weight:700}
+.card-body{display:grid;grid-template-columns:1fr 250px;gap:10px;padding:10px 12px}
+.hwp{border:1px solid #999;background:#fff}
+.hwp-menu{display:flex;gap:16px;padding:4px 10px;border-bottom:1px solid #ccc;font-size:12px;background:#f8f8f8}
+.hwp-area{background:#8a8a8a;padding:18px;max-height:none}
+.side{display:flex;flex-direction:column;gap:10px}
+.box{background:#fff;border:1px solid #bbb}
+.box h4{margin:0;padding:7px 10px;background:#eef1f5;border-bottom:1px solid #bbb;font-size:12.5px}
+.box .b{padding:8px 10px;font-size:12px;line-height:1.7}
+.box .b p{margin:0 0 6px}
+.att{margin:8px 12px 12px;background:#fff;border:1px solid #bbb}
+.att-h{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-bottom:1px solid #ddd}
+.att table{width:100%;border-collapse:collapse;font-size:12.5px}
+.att th{background:#eef5e4;border-bottom:1px solid #ccc;padding:6px;font-weight:600}
+.att td{border-bottom:1px solid #eee;padding:6px 8px}
+.att td a{color:#1c4fa0;cursor:pointer}
+.att td a:hover{text-decoration:underline}
+
+/* ===== A4 쪽 ===== */
+.page{width:794px;min-height:1123px;margin:0 auto;background:#fff;box-shadow:0 2px 6px #0004;position:relative;color:#000}
+.page.p2{margin-top:18px}
+
+/* 공문(시행문) */
+.gm{padding:58px 70px 40px;font:15px/1.75 var(--gulim)}
+.gm .slogan{text-align:center;font-size:12px;letter-spacing:.04em;margin:0 0 8px}
+.gm .head{display:grid;grid-template-columns:110px 1fr 110px;align-items:center;margin-bottom:26px}
+.gm .lg{font:italic 900 52px/1 Georgia,serif;color:#1098ad}
+.gm .org{text-align:center;font-size:27px;letter-spacing:.04em}
+.gm .catch{justify-self:end;text-align:right;font:italic 800 15px/1.05 var(--malgun);transform:rotate(-6deg)}
+.gm .catch b{display:block;color:#2b8a3e}.gm .catch i{display:block;color:#1c7ed6}
+.gm .row{display:grid;grid-template-columns:62px 1fr}
+.gm .row.t{border-bottom:1px solid #000;padding-bottom:2px;margin-bottom:8px}
+.gm p{margin:0}
+.gm .l1{padding-left:18px;text-indent:-18px}
+.gm .l2{padding-left:40px;text-indent:-22px;font-weight:700;margin-top:4px}
+.gm .l3{padding-left:62px;text-indent:-22px}
+.gm table.gt{width:calc(100% - 40px);margin:6px 0 8px 40px;border-collapse:collapse;font-size:14px}
+.gm table.gt th{border:1px solid #000;border-bottom:3px double #000;padding:4px;font-weight:700;text-align:center}
+.gm table.gt td{border:1px solid #000;padding:4px 6px;text-align:center;line-height:1.5}
+.gm table.gt td.l{text-align:left}
+.gm .gband{margin:22px auto 20px;width:66%;background:#ececec;text-align:center;padding:5px;font:14px var(--batang)}
+.gm .attl{display:grid;grid-template-columns:52px 1fr}
+.gm .sign{position:relative;text-align:center;font:700 25px var(--gulim);margin:70px 0 10px}
+.gm .seal{position:absolute;left:calc(50% + 50px);top:-34px;width:84px;height:84px;border:3px solid #e03131;color:#e03131;font:900 22px/1.08 var(--batang);display:grid;place-items:center;text-align:center;opacity:.85;mix-blend-mode:multiply;padding:4px}
+.gm .rcv{display:grid;grid-template-columns:62px 1fr;font-size:13px;margin:16px 0 8px}
+.gm .gbar{height:9px;background:#c8c8c8;margin:0 0 12px}
+.gm .appr{display:flex;gap:34px;align-items:flex-end;font-size:12px;margin-bottom:10px}
+.gm .appr div{display:flex;align-items:flex-end;gap:12px}
+.gm .appr b{font-size:15px}
+.gm .foot{font-size:13px;line-height:1.95}
+.gm .foot .r{display:flex;justify-content:space-between;gap:10px}
+
+/* 계획안 */
+.pl{padding:56px 70px;font:15.5px/1.7 var(--human);text-align:justify}
+.pl .tt{position:relative;text-align:center;font:27px var(--hyhead);padding:12px 0 13px;margin-bottom:6px;letter-spacing:-.02em}
+.pl .tt::before,.pl .tt::after{content:"";position:absolute;left:0;right:0;height:8px}
+.pl .tt::before{top:0;background:linear-gradient(90deg,#111 0 18%,#0d6fd1 18%)}
+.pl .tt::after{bottom:0;background:linear-gradient(90deg,#e03131 0 18%,#111 18%)}
+.pl .by{text-align:right;margin-bottom:22px}
+.pl .sec{display:flex;gap:8px;margin:24px 0 10px;font:22px var(--hyhead)}
+.pl .sec .n{width:54px;background:#0e6fb4;color:#fff;display:grid;place-items:center;font-family:var(--human)}
+.pl .sec .m{flex:1;background:#eaf1fb;border:1px solid #333;padding:5px 14px;letter-spacing:.3em}
+.pl .sub{display:flex;width:50%;border-bottom:1.5px solid #333;margin:18px 0 8px;font:19px var(--hyhead)}
+.pl .sub .n{width:54px;background:#1f3864;color:#fff;display:grid;place-items:center}
+.pl .sub .m{padding:2px 14px}
+.pl ul{list-style:none;margin:0;padding:0}
+.pl li{position:relative;padding-left:22px;margin:2px 0}
+.pl li::before{content:"❍";position:absolute;left:0;font-size:.9em}
+.pl ul.o{padding-left:20px}.pl ul.o li::before{content:"◦"}
+.pl li.cut{color:#c92a2a;text-decoration:line-through}
+.pl table{width:100%;border-collapse:collapse;margin:8px 0;font:14px/1.5 var(--hygo);border-top:2px solid #111;border-bottom:2px solid #111}
+.pl th{background:#e5ecf6;border:1px solid #444;border-bottom:3px double #444;padding:6px;font-weight:400}
+.pl td{border:1px solid #444;padding:6px 8px;text-align:center}
+.pl td.l{text-align:left}
+.pl th:first-child,.pl td:first-child{border-left:0}.pl th:last-child,.pl td:last-child{border-right:0}
+.memo{position:absolute;right:-250px;width:230px;background:#fff;border:1px solid #74c0fc;border-left:4px solid #1c7ed6;padding:8px 10px;font:12.5px/1.5 var(--malgun);box-shadow:0 8px 20px -10px #0006}
+.memo b{display:block;color:#1c7ed6;font-size:11px}
+
+/* 포스터 */
+.po{min-height:1123px;background:#f7f4ec;font-family:var(--malgun);display:flex;flex-direction:column}
+.po .top{display:flex;justify-content:space-between;background:#1f3864;color:#fff;padding:26px 46px;font-weight:700}
+.po .bd{padding:46px 46px 0;flex:1}
+.po .k{font:500 13px/1 Consolas,monospace;letter-spacing:.3em;color:#e03131}
+.po h2{margin:14px 0 0;font:900 78px/1.08 var(--malgun);letter-spacing:-.06em}
+.po h2 u{text-decoration:none;box-shadow:inset 0 -18px 0 #ffd43b}
+.po .s{margin-top:28px;font-size:19px;font-weight:600;color:#333}
+.po .g{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+.po .g div{background:#fff;border:1.5px solid #111;padding:18px 20px}
+.po .g b{display:block;font:500 34px/1 Consolas,monospace;color:#0d6fd1}
+.po .g strong{display:block;margin-top:10px;font-size:20px}
+.po .ft{display:flex;justify-content:space-between;align-items:flex-end;border-top:1.5px solid #111;padding:26px 46px;margin-top:40px}
+.po .ft p{margin:0;font:700 28px/1.3 var(--batang)}
+.po .url{font:14px Consolas,monospace;border:1.5px solid #111;padding:9px 14px;background:#fff}
+.po .bdg{position:absolute;right:42px;top:110px;width:130px;height:130px;border-radius:50%;background:#e03131;color:#fff;display:grid;place-items:center;text-align:center;font:900 26px/1.1 var(--malgun);transform:rotate(12deg)}
+
+/* 점검표 */
+.et{padding:60px 62px;font:14px/1.6 var(--malgun)}
+.et .t{text-align:center;font:700 25px var(--batang);margin:0}
+.et .st{text-align:center;font:14px var(--batang);margin:6px 0 20px}
+.et table{width:100%;border-collapse:collapse}
+.et .info th,.et .info td{border:1px solid #888;padding:6px 8px;text-align:left}
+.et .info{border-top:2px solid #111;margin-bottom:10px}
+.et .info th{background:#f2f2f2;width:14%}
+.et .main{border-top:2.5px solid #111;border-bottom:2.5px solid #111}
+.et .main th{background:#e9e9e9;border:1px solid #888;padding:6px}
+.et .main td{border:1px solid #888;padding:7px 8px}
+.et .main td.g{background:#f5f5f5;text-align:center;font-weight:700;width:15%}
+.et .main td.n{width:5%;text-align:center;color:#666}
+.et .main td.c{width:9%;text-align:center;font-family:Consolas,monospace;font-weight:700}
+.et .end{text-align:center;font:16px var(--batang);margin:24px 0 10px}
+.et .sg{text-align:right;font-family:var(--batang)}
+
+/* 신청서(별지 서식) */
+.fm{padding:46px 52px;font:13.5px/1.5 var(--malgun)}
+.fm .hd{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:8px}
+.fm h2{margin:6px 0 10px;text-align:center;font:700 26px var(--batang);letter-spacing:.35em}
+.fm .gd{font-size:11.5px;margin-bottom:4px}
+.fm table{width:100%;border-collapse:collapse;table-layout:fixed}
+.fm th,.fm td{border:1px solid #888;padding:7px 8px;text-align:left;vertical-align:middle}
+.fm tr>*:first-child{border-left:0}.fm tr>*:last-child{border-right:0}
+.fm .top{border-top:2.5px solid #111}
+.fm .bot{border-bottom:2.5px solid #111}
+.fm th{background:#f2f2f2;font-weight:600;width:17%}
+.fm th.sd{width:8%;writing-mode:vertical-rl;text-align:center;letter-spacing:.5em;background:#e9e9e9}
+.fm .hr td,.fm .hr th{background:#ededed;font-size:12px}
+.fm .ph{color:#aaa}
+.fm .ck{font-family:Consolas,monospace}
+.fm .pl2{text-align:center;margin:22px 0 10px}
+.fm .dt{text-align:right;letter-spacing:.1em}
+.fm .nm{text-align:right;margin:8px 0 18px}
+.fm .to{font:700 17px var(--malgun);margin-bottom:16px}
+.fm .flow{border:1px solid #888}
+.fm .flow .fh{background:#ededed;text-align:center;font-weight:700;letter-spacing:.3em;padding:4px;border-bottom:1px solid #888}
+.fm .flow ol{display:grid;grid-template-columns:repeat(5,1fr);list-style:none;margin:0;padding:14px 8px;gap:12px;text-align:center;font-size:12px}
+.fm .flow li b{display:block;border:1px solid #444;padding:7px 2px;font-weight:600}
+.fm .size{text-align:right;font-size:10.5px;color:#888;margin-top:8px}
+.fm .back{margin-top:18px;border-top:1px dashed #aaa;padding-top:10px;font-size:12px;line-height:1.8}
+
+/* 제출 후 */
+.done{max-width:760px;margin:0 auto;font:14px/1.6 var(--malgun)}
+.done .stp{display:flex;gap:8px;margin-bottom:14px}
+.done .stp span{flex:1;text-align:center;padding:8px;border:1px solid #bbb;background:#f8f9fa}
+.done .stp span.on{background:#2f8a1e;color:#fff;border-color:#2f8a1e;font-weight:700}
+.done .out{background:#fff;border:1px solid #bbb;padding:26px 30px}
+.done h3{margin:0 0 4px;font:800 19px var(--malgun);letter-spacing:.1em}
+.done pre{background:#f7f7f5;border:1px solid #ddd;padding:14px;font:12px/1.6 Consolas,monospace;white-space:pre-wrap;max-height:220px;overflow:auto}
+.done .last{text-align:center;font:700 26px var(--batang);margin:26px 0 6px}
+</style>
+</head>
+<body>
+<main class="mk-page" id="mkroot">
+  <header class="mk-head">
+    <h1>5E 공문서 입문 흐름 · 문구 시안</h1>
+    <p>업무 화면에 공문이 도착 → 열어 보니 공문서 작성을 도와준다는 안내 → 첨부한 계획서를 보고 → 신청서를 써서 제출 → 프롬프트가 나오는 흐름입니다.</p>
+    <p class="mk-meta">2026-12-01 · 인터랙티브 시안 · <b>주황 점선 칸은 모두 바로 고쳐 쓸 수 있습니다</b>(진한 주황 = ★ 꼭 정할 칸) · 오른쪽 위 「쓴 문구 복사」로 한꺼번에 보내 주세요 · 화면 배치는 문구 확인용이고, 실제 페이지의 문서는 한글로 조판한 그림으로 바뀝니다</p>
+  </header>
+
+  <section class="mk-sec">
+    <h2>입문 흐름</h2>
+    <div class="mk-tabs">
+      <button data-show="f:1" class="mk-on">① 업무 화면 · 문서함</button>
+      <button data-show="f:2">② 문서관리카드 · 공문</button>
+      <button data-show="f:3">③ 첨부: 계획안</button>
+      <button data-show="f:4">④ 첨부: 포스터</button>
+      <button data-show="f:5">⑤ 첨부: 윤리 점검표</button>
+      <button data-show="f:6">⑥ 첨부: 신청서</button>
+      <button data-show="f:7">⑦ 제출한 뒤</button>
+    </div>
+
+    <!-- ① 업무 화면 · 문서함 -->
+    <div data-view="f:1" class="mk-frame" style="overflow:auto">
+      <div class="ew">
+        <div class="ew-top">
+          <div class="ew-logo"><i>5E</i><span data-slot="A-2">업무관리</span></div>
+          <div class="ew-time"><span data-slot="A-5a">39:59</span><b data-slot="A-5b">연장</b></div>
+          <div class="ew-search"><div class="box">통합검색</div><div class="ew-counts" data-slot="A-6">결재(긴급) <b>1</b>(0) | 공람 0 | 문서진행 0 | 발송대기 0 | 메모(긴급) 0(0) | 메일 0</div></div>
+          <div class="ew-org" data-slot="A-3">○○학교[원소속] ▾</div><span data-slot="A-4">선생님</span>
+        </div>
+        <div class="ew-nav"><div class="home">업무관리 <span style="border:0;padding:0">+</span></div><span data-slot="A-7a">문서관리</span><span data-slot="A-7b">메모관리</span><span data-slot="A-7c">과제관리</span><span data-slot="A-7d">업무인계인수</span><span data-slot="A-7e">업무지원</span><span data-slot="A-7f">내부메일</span></div>
+        <div class="ew-main">
+          <div class="ew-left">
+            <div class="tabs2"><div class="on">업무메뉴</div><div>즐겨찾기</div></div>
+            <h3>문서관리</h3>
+            <ul><li class="on">기안 <span>⌄</span></li><li>결재 <span>›</span></li><li>공람 <span>›</span></li><li>발송함 <span>›</span></li><li>접수함 <span>›</span></li><li>내문서함 <span>›</span></li><li>문서함 <span>›</span></li><li>문서현황 <span>›</span></li></ul>
+            <div class="news"><div data-slot="A-12a" class="star" data-badge="A-12" data-note="원래 「뉴스레터 · 사용자지원서비스 · 원격지원서비스」 자리. 5E다운 소식·도움말 문구를 넣을 수 있습니다.">☑ 5E 공문서 소식</div><div data-slot="A-12b" class="star">☺ 사용자 지원(질문·제안)</div><div data-slot="A-12c" class="star">☏ 원격 지원 없음 — 혼자서도 됩니다</div><div style="text-align:center;font-size:12px;margin-top:6px" data-slot="A-11" class="star" data-badge="A-11" data-note="원래 「중앙 상담 센터 1566-0066」 자리. 전화번호 대신 무엇을 둘까요?">문의 · GitHub Issues</div></div>
+          </div>
+          <div class="ew-center">
+            <div class="ew-path"><h2>결재대기</h2><span class="bc" data-slot="B-1">( ○○학교 / A00…5E )</span><span class="sp"></span><span style="font-size:12px;color:#555">⌂ &gt; 문서관리 &gt; 결재 &gt; 결재대기</span></div>
+            <div class="ew-greens"><span class="gbtn">문서의견</span><span class="gbtn">문서정보</span><span class="gbtn">연속결재</span><span class="gbtn">일괄결재</span><span class="gbtn">즐겨찾기</span><span class="gbtn" style="background:#1e3a5f">조회</span></div>
+            <div class="ew-filter">제목 <span class="in"></span><span style="flex:1"></span>기안자(접수자) <span class="in" style="width:140px"></span></div>
+            <table class="ew-tbl">
+              <thead><tr><th style="width:4%">☐</th><th style="width:7%">상태</th><th style="width:7%">문서종류</th><th style="width:7%">문서유형</th><th style="width:8%">공개여부</th><th style="width:13%">문서번호</th><th>제목</th><th style="width:12%">기안(발송)부서</th><th style="width:8%">기안자</th><th style="width:11%">기안일시</th></tr></thead>
+              <tbody>
+                <tr class="hot"><td>☐</td><td>📨</td><td class="recv">수신</td><td>일반</td><td>부분공개</td><td data-slot="B-3a">5E공문서-1201</td><td class="t" data-show="f:2"><span class="new">N</span><span data-slot="B-3b" class="star" data-badge="B-3" data-note="주인공 문서. 누르면 문서관리카드가 열립니다(지금 눌러 보세요).">(안내) 「5E 공문서」 서비스 개시 안내</span></td><td data-slot="B-3c">5E 공문서</td><td data-slot="B-3d">5E 공문서장</td><td data-slot="B-3e">2026-12-01 08:30</td></tr>
+                <tr><td>☐</td><td>📨</td><td class="recv">수신</td><td>일반</td><td>부분공개</td><td>○○학교-15237</td><td class="t" data-slot="B-4a" data-badge="B-4" data-note="지나가는 문서들 = 매일 쌓이는 업무. 실제 겪은 업무 이름을 넣으면 「그래서 5E 공문서」가 말없이 전달됩니다." class2="star">(제출) 2026 학생자치활동 운영 현황 제출 요청 — 마감 D-1</td><td>○○교육청</td><td>○○○</td><td>2026-11-25 08:30</td></tr>
+                <tr><td>☐</td><td>📨</td><td class="recv">수신</td><td>일반</td><td>공개</td><td>○○학교-15490</td><td class="t" data-slot="B-4b">(안내) 교원 행정업무 경감 방안 안내</td><td>○○교육청</td><td>○○○</td><td>2026-11-30 08:30</td></tr>
+                <tr><td>☐</td><td>✎</td><td>기안</td><td>일반</td><td>공개</td><td>○○학교-14821</td><td class="t"><span data-slot="B-4c">2026학년도 교복데이 계획(안)</span> <span class="rej" data-slot="B-4d">반려 — 「표 테두리 다시」</span></td><td>학생안전부</td><td>선생님</td><td>2026-11-04 16:10</td></tr>
+                <tr><td>☐</td><td>✔</td><td>기안</td><td>일반</td><td>공개</td><td>○○학교-15602</td><td class="t"><span data-slot="B-4e">2026학년도 학생회 보물찾기 운영 계획(안)</span> <span style="color:#2f8a1e;font-size:12px" data-slot="B-4f">결재 완료 — 5E 공문서로 작성</span></td><td>학생안전부</td><td>선생님</td><td>2026-11-30 17:40</td></tr>
+              </tbody>
+            </table>
+            <div class="ew-foot"><span data-slot="B-5">총 5건 / 조회 5건</span><span>« ‹ <b style="background:#1c7ed6;color:#fff;padding:0 6px">1</b> › » 　페이지당 30</span></div>
+          </div>
+          <div class="ew-right"><div class="ql">Quick Link</div><div>문서</div><div>메모</div><div>메일</div><div>설문</div><div class="sec">설치가이드</div><div>프로그램<br>설치확인</div><div class="sec">바로가기</div><div data-slot="A-9a">GitHub</div><div data-slot="A-9b">5E 홈</div></div>
+        </div>
+        <div class="ew-bottom"><span data-slot="A-10">권장 사용 환경 : [운영체제] 윈도우 10 이상, [브라우저] 엣지 및 크롬 · 한컴오피스 한글(권장)</span><span style="background:#2f8a1e;color:#fff;padding:4px 8px">5E 공문서 안내 ›</span></div>
+      </div>
+    </div>
+
+    <!-- ② 문서관리카드 · 공문 -->
+    <div data-view="f:2" class="mk-frame" hidden>
+      <div class="card">
+        <div class="card-t"><span>📝 <span data-slot="C-1">문서관리카드결재</span></span><span class="x">💾 🖨 닫기 ✕</span></div>
+        <div class="card-bt"><span class="gbtn">개인정보필터</span><span class="gbtn">결재경로</span><span class="gbtn" style="background:#1e3a5f">문서처리</span><span class="gbtn">요약</span><span class="gbtn">의견조회</span><span class="gbtn">이력보기</span><span class="gbtn">본문복사</span></div>
+        <div class="card-tabs"><div>결재정보 📎5</div><div class="on">본문</div></div>
+        <div class="card-body">
+          <div class="hwp">
+            <div class="hwp-menu"><span>파일(F)</span><span>편집(E)</span><span>보기(U)</span><span>입력(R)</span><span>모양(J)</span><span>도구(K)</span><span>표(Q)</span><span>도움말(H)</span></div>
+            <div class="hwp-area">
+              <div class="page"><div class="gm">
+                <p data-slot="D-1" data-badge="D-1" data-note="원래 「모두를 위한 기본교육, 행복한 협력교육」 자리. 5E 공문서의 슬로건 한 줄." class="slogan star">서류는 빠르게, 학생은 오래</p>
+                <div class="head"><span class="lg">5E</span><span class="org" data-slot="D-2">5E 공문서</span><span class="catch" data-badge="D-3" data-note="원래 「서울교육 맑음! 밝음!」 같은 캐치프레이즈 로고 자리." data-badge-pos="tr"><b data-slot="D-3a">바르게,</b><i data-slot="D-3b">빠르게!</i></span></div>
+                <div class="row"><span>수신</span><span data-slot="D-4">수신자 참조</span></div>
+                <div class="row"><span>(경유)</span><span></span></div>
+                <div class="row t"><span>제목</span><span data-slot="D-5">(안내) 「5E 공문서」 서비스 개시 안내</span></div>
+                <p class="l1">『1. 관련: <span data-slot="D-6">5E공문서-0001(2026. 11. 27.)</span></p>
+                <p class="l1">2. <span data-slot="D-7" class="star" data-badge="D-7" data-note="이 공문의 핵심 한 문장. 선생님의 목소리가 가장 많이 담길 자리.">학교 공문서를 우리 학교 양식 그대로 작성하고 검토할 수 있는 「5E 공문서」 서비스를 다음과 같이 시작하오니, 귀교 선생님께 안내하여 주시기 바랍니다.</span></p>
+                <p class="l2">가. <span data-slot="D-8">서비스 개요</span></p>
+                <p class="l3">1) 서비스명: <span data-slot="D-8a">5E 공문서</span></p>
+                <p class="l3">2) 대상: <span data-slot="D-8b">학교 문서를 쓰는 교원 누구나</span></p>
+                <p class="l3">3) 작성 문서: <span data-slot="D-8c">계획안, 공문(기안문 본문), 가정통신문, 회의록</span></p>
+                <p class="l2">나. <span data-slot="D-9">이용 방법</span></p>
+                <table class="gt"><thead><tr><th style="width:22%">단계</th><th>하는 일</th><th style="width:22%">걸리는 시간</th></tr></thead>
+                  <tbody><tr><td data-slot="D-9a">신청서 작성</td><td class="l" data-slot="D-9b">[붙임 4] 문서 종류·제목·지킬 것 적기</td><td data-slot="D-9c">1~3분</td></tr>
+                  <tr><td data-slot="D-9d">프롬프트 붙여 넣기</td><td class="l" data-slot="D-9e">출력된 글을 Claude에 붙여 넣기</td><td data-slot="D-9f">즉시</td></tr>
+                  <tr><td data-slot="D-9g">시안 검토</td><td class="l" data-slot="D-9h">한글 조판 그대로 보며 의견·수정</td><td data-slot="D-9i">판마다 약 1분</td></tr>
+                  <tr><td data-slot="D-9j">확정</td><td class="l" data-slot="D-9k">한글 파일(.hwpx) 저장</td><td data-slot="D-9l">약 10초</td></tr></tbody></table>
+                <p class="l2">다. <span data-slot="D-10">유의 사항</span></p>
+                <p class="l3">1) <span data-slot="D-10a">학생·학부모 개인정보가 담긴 자료는 넣지 않음</span></p>
+                <p class="l3">2) <span data-slot="D-10b">날짜·금액·인원·이름은 지어내지 않고 물음</span></p>
+                <p class="l3">3) <span data-slot="D-10c">만든 문서는 초안이므로 결재 전 한글에서 확인</span></p>
+                <p class="l3" style="color:#1f4fe0;font-weight:700" data-slot="D-10d">※ [붙임 3] 생성형 AI 활용 윤리 점검표 참고</p>
+                <p data-slot="D-11" data-badge="D-11" data-note="원래 「교육지원청에서는 업무에 참고하여 주시기 바랍니다.」 회색 띠. 그대로 두거나 마음을 담은 한 줄로." class="gband star">각 학교에서는 업무에 참고하여 주시기 바랍니다.</p>
+                <div class="attl"><span>붙임</span><span data-slot="D-12">1. 5E 공문서 홍보 포스터 1부.<br>2. 2026학년도 5E 공문서 활용 계획(안) 1부.<br>3. 생성형 AI 활용 공문서 작성 윤리 점검표 1부.<br>4. 공문서 작성 신청서 1부.  끝.』</span></div>
+                <div class="sign"><span data-slot="D-13" class="star" data-badge="D-13" data-note="발신 명의(크고 굵게). 「5E 공문서장」? 다른 이름?">5E 공문서장</span><span class="seal" data-slot="D-14" data-badge="D-14" data-note="직인 글자(3줄 × 3자 이내)." data-badge-pos="tr">5E공<br>문서장<br>인</span></div>
+                <div class="rcv"><span>수신자</span><span data-slot="D-15">전국 초·중·고등학교 교원, 각종학교 교원</span></div>
+                <div class="gbar"></div>
+                <div class="appr" data-badge="D-16" data-note="결재선. 직위는 작게, 이름은 크고 굵게. 이름 칸에 실명 / ○○○ / 다른 무엇?">
+                  <div><span data-slot="D-16a">★교사</span><b data-slot="D-16b">○○○</b></div>
+                  <div><span data-slot="D-16c">부장</span><b data-slot="D-16d">○○○</b></div>
+                  <div><span data-slot="D-16e">대결<br>2026. 12. 1.</span><b data-slot="D-16f">○○○</b><span>교감</span></div>
+                  <div><span data-slot="D-16g">교장</span><b data-slot="D-16h">전결</b></div>
+                </div>
+                <div class="foot">
+                  <div>협조자</div>
+                  <div class="r"><span data-slot="D-17a">시행 5E공문서-1201</span><span>( 2026. 12. 1. )</span><span data-slot="D-17b">접수 ○○학교-○○○○</span><span>( 2026. 12. 1. )</span></div>
+                  <div class="r"><span data-slot="D-18a" class="star" data-badge="D-18" data-note="우편번호·주소 자리. 재치를 넣을 수 있는 곳(예: 교무실 셋째 책상).">우 ○○○○○　○○시 ○○구 ○○로 ○○(교무실 셋째 책상)</span><span data-slot="D-18b">/ https://www.5e.ai.kr/doc/</span></div>
+                  <div class="r"><span data-slot="D-19a">전화 —</span><span data-slot="D-19b">/전송 —</span><span data-slot="D-19c">/github.com/seungyeon980808-pixel/school-gongmun-plugin</span><span data-slot="D-19d">/공개</span></div>
+                </div>
+              </div></div>
+            </div>
+          </div>
+          <div class="side">
+            <div class="box"><h4>문서정보</h4><div class="b"><p>문서번호 5E공문서-1201</p><p>기록물 형태: 일반</p><p>보존기간: <span data-slot="C-4" class="star" data-badge="C-4" data-note="보존기간 칸. 「영구」? 재치 있는 말?">영구</span></p><p>공개여부: 부분공개</p></div></div>
+            <div class="box"><h4>결재경로</h4><div class="b" data-slot="C-5" data-badge="C-5" data-note="결재경로에 누구를 쓸지(실명 / ○○○ / 선생님).">기안 ○○○ → 검토 ○○○ → 결재 ○○○</div></div>
+            <div class="box"><h4>의견조회</h4><div class="b" data-badge="C-6" data-note="동료들이 남긴 의견처럼 보이는 한 줄들. 이 서비스를 본 선생님들의 반응."><p data-slot="C-6a">○○○: 이걸 왜 이제 알았지</p><p data-slot="C-6b">○○○: 표 테두리까지 맞춰 준다니</p><p data-slot="C-6c">○○○: 결재는 결국 내가 한다는 점이 좋네요</p></div></div>
+            <div class="box"><h4>이력보기</h4><div class="b" data-badge="C-7" data-note="실제 이력(첫 문서·첫 공개·개시)을 써도 될지."><p data-slot="C-7a">2026-11-04 첫 문서(교복데이 계획)</p><p data-slot="C-7b">2026-11-27 첫 공개</p><p data-slot="C-7c">2026-12-01 시행</p></div></div>
+          </div>
+        </div>
+        <div class="att">
+          <div class="att-h"><b>첨부</b><span><span class="gbtn">첨부파일 오류 조치방안</span> <span class="gbtn">파일읽기</span> <span class="gbtn">PC저장</span></span></div>
+          <table><thead><tr><th style="width:4%">☐</th><th>파일명</th><th style="width:12%">용량</th><th style="width:18%">공개여부</th></tr></thead>
+            <tbody>
+              <tr><td>☐</td><td><a data-show="f:4" data-slot="E-1">[붙임1] 5E 공문서 홍보 포스터.png</a></td><td>1.2 MB</td><td>◉ 공개 ○ 비공개</td></tr>
+              <tr><td>☐</td><td><a data-show="f:3" data-slot="E-2">[붙임2] 2026학년도 5E 공문서 활용 계획(안).hwpx</a></td><td>48 KB</td><td>◉ 공개 ○ 비공개</td></tr>
+              <tr><td>☐</td><td><a data-show="f:5" data-slot="E-3">[붙임3] 생성형 AI 활용 공문서 작성 윤리 점검표.hwpx</a></td><td>21 KB</td><td>◉ 공개 ○ 비공개</td></tr>
+              <tr><td>☐</td><td><a data-show="f:6" data-slot="E-4">[붙임4] 공문서 작성 신청서(서식).hwpx</a></td><td>18 KB</td><td>◉ 공개 ○ 비공개</td></tr>
+              <tr><td>☐</td><td><a data-slot="E-5" class="star" data-badge="E-5" data-note="📎5에 맞춰 하나 더. 무엇을 둘까요?">[붙임5] 선생님께 드리는 편지.hwpx</a></td><td>9 KB</td><td>◉ 공개 ○ 비공개</td></tr>
+            </tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ 계획안 -->
+    <div data-view="f:3" class="mk-frame" hidden style="padding-right:270px">
+      <div class="page" style="overflow:visible"><div class="pl">
+        <div class="tt" data-slot="F-1">2026학년도 5E 공문서 활용 계획(안)</div>
+        <div class="by" data-slot="F-2">5E 공문서</div>
+        <div class="sec"><span class="n">Ⅰ</span><span class="m">목 적</span></div>
+        <ul data-badge="F-3" data-note="목적 두 줄 — 왜 만들었는가."><li data-slot="F-3a">우리 학교 양식 그대로 공문서를 만들어 교사의 문서 작업 시간 단축</li><li data-slot="F-3b">결재 전 점검으로 공문서의 정확성 확보</li></ul>
+        <div class="sec"><span class="n">Ⅱ</span><span class="m">방 침</span></div>
+        <ul class="o" data-badge="F-4" data-note="방침 = 철학. 마지막 줄은 의견을 받고 지워지는 장면용."><li data-slot="F-4a">우리 학교 양식의 사본에 쓰고, 원본 파일은 건드리지 않음</li><li data-slot="F-4b">날짜·금액·인원·이름은 지어내지 않고 묻거나 ○○로 비워 둠</li><li data-slot="F-4c">한글이 조판한 그대로 검토하고, 확정한 뒤에만 파일을 만듦</li><li class="cut" style="position:relative"><span data-slot="F-4d">모든 문서는 AI가 알아서 쓰고 바로 결재함</span><div class="memo" style="top:-6px"><b>의견 · 방침 4</b><span data-slot="F-10a">결재는 선생님이 합니다. 빼 주세요.</span></div></li></ul>
+        <div class="sec"><span class="n">Ⅲ</span><span class="m">세부 추진 계획</span></div>
+        <div class="sub"><span class="n">1</span><span class="m">운영 개요</span></div>
+        <ul class="o"><li>서 비 스 명: <span data-slot="F-5a">5E 공문서</span></li><li>대　　　 상: <span data-slot="F-5b">학교 문서를 쓰는 교원 누구나</span></li><li>문 서 종 류: <span data-slot="F-5c">계획안, 공문(기안문 본문), 가정통신문, 회의록</span></li><li>결　과　물: <span data-slot="F-5d">한글 파일(.hwpx) 1개</span></li></ul>
+        <div class="sub"><span class="n">2</span><span class="m">추진 일정</span></div>
+        <table data-badge="F-6" data-note="실제 일정으로 확인 필요."><thead><tr><th style="width:24%">일정</th><th>내용</th></tr></thead><tbody>
+          <tr><td data-slot="F-6a">11. 4.(수)</td><td class="l" data-slot="F-6b">첫 문서(교복데이 계획) 작성</td></tr>
+          <tr><td data-slot="F-6c">11. 27.(금)</td><td class="l" data-slot="F-6d">첫 공개(0.2) · 쪽수 맞추기(0.3)</td></tr>
+          <tr><td data-slot="F-6e">12. 1.(화)</td><td class="l" data-slot="F-6f">서비스 개시 · 검토 화면(0.4)</td></tr>
+          <tr><td data-slot="F-6g">2027. 3.</td><td class="l" data-slot="F-6h">Mac 지원 · 5E 허브</td></tr></tbody></table>
+        <div class="sub"><span class="n">3</span><span class="m">주요 기능</span></div>
+        <table><thead><tr><th style="width:26%">기능</th><th>내용</th></tr></thead><tbody>
+          <tr><td data-slot="F-7a">시안 검토 화면</td><td class="l" data-slot="F-7b">한글이 조판한 그대로 보며 의견·두 번 눌러 고치기</td></tr>
+          <tr><td data-slot="F-7c">결재 전 자동 검사</td><td class="l" data-slot="F-7d">요일·금액·지난 문서 흔적·빈칸·편람 표기</td></tr>
+          <tr><td data-slot="F-7e">줄 다듬기·쪽수</td><td class="l" data-slot="F-7f">낱말 잘림 없이, 「2쪽으로」 하면 같은 비율로</td></tr>
+          <tr><td data-slot="F-7g">고정 사항·마감</td><td class="l" data-slot="F-7h">날짜·쪽수는 고정, 다 본 문단은 마감</td></tr></tbody></table>
+        <div class="sec"><span class="n">Ⅳ</span><span class="m">소요 예산</span></div>
+        <ul class="o"><li>총　　　 액: <span data-slot="F-8">금0원(금영원) ※ Claude 유료 요금제(Pro 이상) 별도</span></li></ul>
+        <div class="sec"><span class="n">Ⅴ</span><span class="m">기대 효과</span></div>
+        <ul data-badge="F-9" data-note="기대 효과 = 선생님이 바라는 결과."><li data-slot="F-9a">문서 작업 시간을 줄여 학생과 수업에 쓰는 시간 확대</li><li data-slot="F-9b">편람에 맞는 정확한 공문서로 결재 반려 감소</li></ul>
+      </div></div>
+      <p style="max-width:794px;margin:14px auto 0;font:13px var(--malgun);color:#495057" data-badge="F-10" data-note="이 계획안이 열릴 때 보여 줄 「고치는 장면」 대본.">작성 장면 대본: <span data-slot="F-10b">① 의견 → 방침 4 삭제 ② ○○ → 채움 ③ 두 번 눌러 고치기 ④ 요일 (월) → (화)</span></p>
+    </div>
+
+    <!-- ④ 포스터 -->
+    <div data-view="f:4" class="mk-frame" hidden>
+      <div class="page po">
+        <div class="top"><span>5E 공문서</span><span data-slot="G-0">학교 공문서 작성 도우미</span></div>
+        <div class="bd">
+          <div class="k">NOTICE · 알림</div>
+          <h2 data-slot="G-1" class="star" data-badge="G-1" data-note="포스터 큰 제목.">공문,<br><u>신청서 한 장</u>이면<br>됩니다.</h2>
+          <p class="s" data-slot="G-2">우리 학교 양식 그대로 · 한글 파일로 · 결재 전 점검까지</p>
+          <div class="g"><div><b>01</b><strong data-slot="G-3a">신청서 쓰기</strong></div><div><b>02</b><strong data-slot="G-3b">Claude에 붙여 넣기</strong></div><div><b>03</b><strong data-slot="G-3c">검토 화면에서 고치기</strong></div><div><b>04</b><strong data-slot="G-3d">확정 · 한글 파일</strong></div></div>
+        </div>
+        <div class="ft"><p data-slot="G-4" class="star" data-badge="G-4" data-note="포스터 아래 한마디.">교무실의 시간을,<br>학생에게.</p><span class="url">5e.ai.kr/doc</span></div>
+        <div class="bdg" data-slot="G-5">무료<br><small>MIT</small></div>
+      </div>
+    </div>
+
+    <!-- ⑤ 윤리 점검표 -->
+    <div data-view="f:5" class="mk-frame" hidden>
+      <div class="page"><div class="et">
+        <p class="t" data-slot="H-1a">생성형 AI 활용 공문서 작성 윤리 점검표</p>
+        <p class="st" data-slot="H-1b">— 결재를 올리기 전에 작성자가 직접 확인합니다 —</p>
+        <table class="info"><tr><th>문서명</th><td colspan="3">2026학년도 5E 공문서 활용 계획(안)</td></tr><tr><th>점검일</th><td>2026. 12. 1.</td><th>점검자</th><td>담당교사 ○○○</td></tr></table>
+        <p style="font-size:12px;margin:0 0 4px">※ 각 항목을 확인하고 [√] 표시합니다. 하나라도 [ ]이면 결재를 올리지 않습니다.</p>
+        <table class="main" data-badge="H-2" data-note="점검 항목 9개. 빼거나 더할 항목을 직접 고쳐 주세요."><thead><tr><th>영역</th><th>번호</th><th>점검 항목</th><th>확인</th></tr></thead><tbody>
+          <tr><td class="g" rowspan="2" data-slot="H-2g1">개인정보</td><td class="n">1</td><td data-slot="H-2a">학생·학부모의 이름, 연락처, 주소 등 개인정보를 자료 폴더에 넣지 않았다.</td><td class="c">[√]</td></tr>
+          <tr><td class="n">2</td><td data-slot="H-2b">학교폭력·교권·상담처럼 민감한 사안의 자료는 넣지 않았다.</td><td class="c">[√]</td></tr>
+          <tr><td class="g" rowspan="2" data-slot="H-2g2">사실 확인</td><td class="n">3</td><td data-slot="H-2c">날짜·금액·인원·이름을 원 자료와 하나하나 대조했다.</td><td class="c">[√]</td></tr>
+          <tr><td class="n">4</td><td data-slot="H-2d">AI가 보강한 문장(노란 「제안」)을 모두 읽고 남길지 판단했다.</td><td class="c">[√]</td></tr>
+          <tr><td class="g" data-slot="H-2g3">출처·저작권</td><td class="n">5</td><td data-slot="H-2e">다른 기관·학교 자료를 옮길 때 출처를 밝히고 그대로 베끼지 않았다.</td><td class="c">[√]</td></tr>
+          <tr><td class="g" rowspan="2" data-slot="H-2g4">지침 준수</td><td class="n">6</td><td data-slot="H-2f">학교·교육청의 생성형 AI 사용 지침을 확인했다.</td><td class="c">[√]</td></tr>
+          <tr><td class="n">7</td><td data-slot="H-2g">업무 보안상 허용된 PC·네트워크에서 사용했다.</td><td class="c">[√]</td></tr>
+          <tr><td class="g" rowspan="2" data-slot="H-2g5">최종 책임</td><td class="n">8</td><td data-slot="H-2h">최종 문서를 한글에서 직접 열어 확인했다.</td><td class="c">[√]</td></tr>
+          <tr><td class="n">9</td><td data-slot="H-2i">결재와 발송의 책임은 작성한 교사에게 있음을 안다.</td><td class="c">[√]</td></tr></tbody></table>
+        <p data-slot="H-3" data-badge="H-3" data-note="마지막 다짐 문구." class="end star">위 항목을 모두 확인하였습니다.</p>
+        <p class="sg">2026. 12. 1.　점검자 ________________ (서명)</p>
+      </div></div>
+    </div>
+
+    <!-- ⑥ 신청서 -->
+    <div data-view="f:6" class="mk-frame" hidden>
+      <div class="page"><div class="fm">
+        <div class="hd"><span data-slot="I-1">■ 5E 공문서 이용 규칙 [별지 제1호서식] &lt;개정 2026. 12. 1.&gt;</span><span>(앞쪽)</span></div>
+        <h2 data-slot="I-2">공문서 작성 신청서</h2>
+        <p class="gd" data-slot="I-3">※ [ ]에는 해당되는 곳에 √표를 합니다. *표는 꼭 적을 것, 나머지는 비우면 Claude가 묻습니다.</p>
+        <table class="top"><tr class="hr"><th>접수번호</th><td>자동</td><th>접수일</th><td>2026. 12. 1.</td><th>처리기간</th><td>즉시</td></tr></table>
+        <table class="bot" data-badge="I-4" data-note="칸 이름들. 흐린 예시 글도 직접 고칠 수 있습니다.">
+          <tr><th class="sd" rowspan="2">신청인</th><th data-slot="I-4a">학교·부서</th><td class="ph" data-slot="I-5a">예: ○○중학교 학생안전부</td></tr>
+          <tr><th data-slot="I-4b">자료 폴더*</th><td class="ph" data-slot="I-5b">예: 1218_보물찾기 (지난 문서·메모를 모아 둔 폴더)　[폴더 고르기]</td></tr>
+          <tr><th class="sd" rowspan="6">신청 내용</th><th data-slot="I-4c">문서 종류*</th><td class="ck">[√] 계획안　[ ] 공문(기안문 본문)　[ ] 가정통신문　[ ] 회의록</td></tr>
+          <tr><th data-slot="I-4d">제목*</th><td class="ph" data-slot="I-5c">예: 2026학년도 학생회 보물찾기 운영 계획(안)</td></tr>
+          <tr><th data-slot="I-4e">일시 · 장소</th><td class="ph" data-slot="I-5d">예: 2026. 12. 18.(금) 12:40~13:20 · 본관 1층 중앙 현관</td></tr>
+          <tr><th data-slot="I-4f">대상</th><td class="ph" data-slot="I-5e">예: 전교생 중 희망자(선착순 150명)</td></tr>
+          <tr><th data-slot="I-4g">주요 내용</th><td class="ph" data-slot="I-5f">한두 줄이면 됩니다. 메모를 그대로 붙여 넣어도 됩니다.</td></tr>
+          <tr><th data-slot="I-4h">예산 · 분량</th><td class="ph" data-slot="I-5g">예: 40만 원 · 2쪽 　[√] 풍부하게 [ ] 보통 [ ] 적은 것만</td></tr>
+          <tr><th class="sd" rowspan="3">요청 사항</th><th data-slot="I-4i">꼭 지킬 것</th><td class="ph" data-slot="I-5h">예: 날짜 12. 18.(금) 고정 · 2쪽 이내 · 예산 40만 원을 넘지 않게</td></tr>
+          <tr><th data-slot="I-4j">넣고 싶은 것</th><td class="ph" data-slot="I-5i">예: 학생 자치를 강조 · 작년과 달라진 점</td></tr>
+          <tr><th data-slot="I-4k">쓰지 말 것</th><td class="ph" data-slot="I-5j">예: 과장된 표현 · 영어 약어 · 학생 실명</td></tr>
+          <tr><th class="sd">윤리</th><th data-slot="I-4l">AI 사용 확인*</th><td class="ck" data-slot="I-4m">[ ] 자료 폴더에 학생 개인정보와 민감 사안 자료가 없습니다.<br>[ ] 날짜·금액·이름은 원 자료와 대조하고 결재 전 한글에서 확인하겠습니다.<br>[ ] 학교·교육청의 생성형 AI 사용 지침을 확인했습니다.</td></tr>
+        </table>
+        <p data-slot="I-6" data-badge="I-6" data-note="서약 문구." class="pl2 star">위와 같이 공문서 작성을 신청합니다.</p>
+        <p class="dt">2026년 12월 1일</p>
+        <p class="nm">신청인 ________________ (서명 또는 인)</p>
+        <p class="to" data-slot="I-7">5E 공문서장 귀하</p>
+        <div class="flow"><div class="fh">처리 절차</div><ol data-slot="I-8"><li><b>신청서 작성</b>신청인</li><li><b>프롬프트 출력</b>5E</li><li><b>Claude에 붙여 넣기</b>신청인</li><li><b>시안 검토</b>신청인 · Claude</li><li><b>확정 · 한글 파일</b>Claude</li></ol></div>
+        <p class="size">210mm×297mm[백상지 80g/㎡]</p>
+        <div class="back" data-badge="I-9" data-note="뒤쪽 「작성 방법」 — 서식 아래 작은 글씨 안내."><b>작성 방법</b><br><span data-slot="I-9">1. 자료 폴더에는 지난 문서·받은 공문·메모를 모아 둡니다. 2. 「꼭 지킬 것」은 고정 사항이 되어 Claude가 바꾸지 못합니다. 3. 비워 둔 칸은 Claude가 검토 화면에서 묻습니다.</span></div>
+        <p style="text-align:center;margin-top:16px"><span class="gbtn" style="font-size:14px;padding:10px 26px" data-slot="I-10" data-show="f:7">제출(발송)</span></p>
+      </div></div>
+    </div>
+
+    <!-- ⑦ 제출한 뒤 -->
+    <div data-view="f:7" class="mk-frame" hidden>
+      <div class="done">
+        <div class="stp"><span data-slot="J-1a">신청서 확인</span><span data-slot="J-1b">발송 중…</span><span class="on" data-slot="J-1c">접수 완료 · 5E-1201-417</span></div>
+        <div class="out">
+          <h3 data-slot="J-2">출력물 · 프롬프트</h3>
+          <pre>school-gongmun 스킬로 계획안을 만들어 줘. 먼저 시안으로 다듬고, 내가 「확정」이라고 하면 그때 한글(HWPX) 파일로 만들어 줘.
+…(신청서 내용으로 자동 작성)…</pre>
+          <p><span class="gbtn">복사하기</span> <span class="gbtn" style="background:#fff;color:#333;border:1px solid #999">신청서로 돌아가기</span></p>
+          <ol data-slot="J-3"><li>Claude 데스크톱 앱 → Code 탭에서 자료 폴더를 엽니다.</li><li>복사한 프롬프트를 붙여 넣고 보냅니다.</li><li>검토 화면에서 고치고 「확정」을 누릅니다.</li></ol>
+          <p data-slot="J-4" data-badge="J-4" data-note="페이지 전체의 마침표가 되는 한마디." class="last star">이제 퇴근하세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mk-sec mk-ask">
+    <h2>판단 부탁할 것</h2>
+    <ol>
+      <li>결재선·결재경로·발신 명의(D-13, D-16, C-5)에 선생님 실명을 쓸까요, ○○○으로 둘까요?</li>
+      <li>문서함의 지나가는 문서·이력(B-4, C-7, F-6)에 실제로 만드신 업무 이름과 날짜를 써도 될까요?</li>
+      <li>다섯째 첨부(E-5)를 둘까요? 둔다면 무엇으로 할까요(편지·사용 설명서 등)?</li>
+    </ol>
+  </section>
+
+  <section class="mk-sec" data-mk-legend></section>
+</main>
+
+<div class="slotbar"><button type="button" id="slotToggle" class="on">✎ 쓰기 모드</button><button type="button" id="slotCopy" class="pri">쓴 문구 복사 · 0</button><button type="button" id="slotReset" title="쓴 문구를 모두 처음 초안으로">↺</button></div>
+<div class="slottip" id="slottip" hidden></div>
+
+<script>
+/* 직접 쓰는 칸: data-slot 요소는 모두 바로 고칠 수 있다. 고친 글은 이 브라우저에 저장되고, 「쓴 문구 복사」로 Claude에게 보낸다. */
+(function(){
+  var KEY = 'slots:' + location.pathname, root = document.getElementById('mkroot');
+  document.querySelectorAll('[class2="star"]').forEach(function(el){ el.classList.add('star') });
+  var slots = [].slice.call(document.querySelectorAll('[data-slot]'));
+  var saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) {}
+  slots.forEach(function(el){
+    el.setAttribute('contenteditable', 'true'); el.spellcheck = false;
+    el._orig = el.innerHTML;
+    if (saved[el.dataset.slot] != null){ el.innerHTML = saved[el.dataset.slot]; el.classList.add('changed') }
+    // 칸 안의 단추·링크가 눌려 화면이 넘어가지 않게(글 쓸 때)
+    el.addEventListener('click', function(e){ if (document.body.classList.contains('slotmode')) e.stopPropagation() });
+    el.addEventListener('input', function(){
+      var v = el.innerHTML; if (v === el._orig) { delete saved[el.dataset.slot]; el.classList.remove('changed') } else { saved[el.dataset.slot] = v; el.classList.add('changed') }
+      try { localStorage.setItem(KEY, JSON.stringify(saved)) } catch (e) {} count();
+    });
+    el.addEventListener('focus', function(){ tip(el) }); el.addEventListener('mouseenter', function(){ tip(el) }); el.addEventListener('mouseleave', function(){ if (document.activeElement !== el) tipEl.hidden = true }); el.addEventListener('blur', function(){ tipEl.hidden = true });
+  });
+  var tipEl = document.getElementById('slottip');
+  function tip(el){
+    var r = el.getBoundingClientRect(); var star = el.classList.contains('star') || (el.closest('[data-badge]') && el.closest('[data-badge]').classList.contains('star'));
+    tipEl.innerHTML = '<b>' + el.dataset.slot + (star ? ' ★' : '') + '</b>' + (el.closest('[data-note]') ? el.closest('[data-note]').dataset.note : '바로 고쳐 쓰세요');
+    tipEl.hidden = false; tipEl.style.left = Math.max(8, Math.min(innerWidth - 330, r.left)) + 'px'; tipEl.style.top = Math.max(8, r.top - 34) + 'px';
+  }
+  function plain(html){ var d = document.createElement('div'); d.innerHTML = html.replace(/<br\s*\/?>/gi, '\n'); return d.textContent.replace(/[ \t ]+/g, ' ').replace(/\n /g, '\n').trim() }
+  var bc = document.getElementById('slotCopy');
+  function count(){ bc.textContent = '쓴 문구 복사 · ' + Object.keys(saved).length }
+  count();
+  document.body.classList.add('slotmode');
+  function mode(on){ document.body.classList.toggle('slotmode', on); slots.forEach(function(el){ el.setAttribute('contenteditable', on ? 'true' : 'false') }); var b = document.getElementById('slotToggle'); b.classList.toggle('on', on); b.textContent = on ? '✎ 쓰기 모드 (끄면 눌러서 넘어가기)' : '▶ 둘러보기 모드 (켜면 글 고치기)' }
+  document.getElementById('slotToggle').onclick = function(){ mode(!document.body.classList.contains('slotmode')) };
+  mode(true);
+  document.getElementById('slotReset').onclick = function(){ if (!confirm('쓴 문구를 모두 처음 초안으로 되돌릴까요?')) return; slots.forEach(function(el){ el.innerHTML = el._orig; el.classList.remove('changed') }); saved = {}; try { localStorage.removeItem(KEY) } catch (e) {} count() };
+  bc.onclick = async function(){
+    var L = ['# 문구 결정: 5E 공문서 입문 흐름', '파일: ' + decodeURIComponent(location.pathname.split('/').pop()), '', '## 고친 칸(칸 번호: 새 글)'];
+    var keys = Object.keys(saved);
+    if (!keys.length) L.push('- (고친 칸 없음)');
+    slots.forEach(function(el){ if (saved[el.dataset.slot] != null) L.push('- ' + el.dataset.slot + ': ' + plain(saved[el.dataset.slot]).replace(/\n/g, ' / ')) });
+    var kit = window.mockupKit && window.mockupKit.exportText ? window.mockupKit.exportText() : '';
+    if (kit && /## 코멘트|## 전체 의견|## 고른 안/.test(kit)) L.push('', kit.replace(/^# .*\n.*\n/, ''));
+    L.push('', '---', '이 문구대로 문구표.md를 고치고 페이지에 반영해 주세요.');
+    var t = L.join('\n'), ok = false;
+    try { await navigator.clipboard.writeText(t); ok = true } catch (e) { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy') } catch (e2) {} ta.remove() }
+    bc.textContent = ok ? '복사했어요 — Claude에 붙여 넣기' : '복사가 막혔어요'; setTimeout(count, 2200);
+  };
+})();
+</script>
+<!-- mockup-kit:start -->
+<style id="mockup-kit-css">
+/* mockup kit — 시안 바깥 틀(mk-*)과 부품 모양. 시안 속 앱 화면은 .mk-frame 안에서 자기 CSS로 그린다. */
+:root{
+  --mk-bg:#f4f4f2;--mk-surface:#fff;--mk-ink:#1d1d1f;--mk-ink2:#5f6368;--mk-line:#e2e2de;
+  --mk-badge:#f5c518;--mk-badge-ink:#141414;--mk-pin:#e5487a;--mk-accent:#2f6fed;
+  --mk-font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --mk-bg:#121315;--mk-surface:#1b1c1f;--mk-ink:#ececec;--mk-ink2:#9aa0a6;--mk-line:#2c2e33;--mk-accent:#6f9bff;}}
+:root[data-theme="dark"]{--mk-bg:#121315;--mk-surface:#1b1c1f;--mk-ink:#ececec;--mk-ink2:#9aa0a6;--mk-line:#2c2e33;--mk-accent:#6f9bff;}
+
+/* ---------- 페이지 틀 ---------- */
+body{margin:0;background:var(--mk-bg);color:var(--mk-ink);font:15px/1.6 var(--mk-font);padding-bottom:96px}
+.mk-page{max-width:1320px;margin:0 auto;padding:32px 16px}
+.mk-head h1{font-size:24px;line-height:1.3;margin:0 0 6px}
+.mk-head p{margin:0;color:var(--mk-ink2)}
+.mk-meta{font-size:13px;color:var(--mk-ink2)}
+.mk-sec{background:var(--mk-surface);border:1px solid var(--mk-line);border-radius:14px;padding:20px;margin:20px 0}
+.mk-sec>h2{font-size:18px;margin:0 0 4px}
+.mk-sec>p.mk-lead{margin:0 0 14px;color:var(--mk-ink2)}
+.mk-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.mk-compare.mk-3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.mk-compare,.mk-compare.mk-3{grid-template-columns:1fr}}
+[data-label]::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--mk-ink2);margin:0 0 6px}
+.mk-col[data-label]{min-width:0}
+.mk-frame{position:relative;border:1px solid var(--mk-line);border-radius:10px;overflow:hidden;background:#fff;color:#111}
+.mk-cap{font-size:13px;color:var(--mk-ink2);margin:8px 0 0}
+.mk-note{font-size:13px;color:var(--mk-ink2)}
+.mk-ask ol{margin:8px 0 0;padding-left:22px}
+.mk-ask li{margin:6px 0}
+.mk-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.mk-tabs [data-show]{font:600 13px var(--mk-font);padding:6px 12px;border-radius:999px;border:1px solid var(--mk-line);background:transparent;color:var(--mk-ink);cursor:pointer}
+.mk-tabs [data-show].mk-on{background:var(--mk-ink);color:var(--mk-bg);border-color:var(--mk-ink)}
+[data-option]{border-radius:10px;transition:box-shadow .15s}
+[data-option].mk-picked{box-shadow:0 0 0 3px var(--mk-accent)}
+[hidden]{display:none!important}
+
+/* ---------- 뱃지·핀·고르기 ---------- */
+.mk-layer{position:absolute;left:0;top:0;width:0;height:0;z-index:2147483000}
+.mk-badge{position:absolute;transform:translate(-45%,-45%);min-width:22px;height:22px;padding:0 6px;border-radius:11px;border:0;
+  background:var(--mk-badge);color:var(--mk-badge-ink);font:800 12px/22px var(--mk-font);text-align:center;cursor:pointer;
+  box-shadow:0 0 0 2px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.35)}
+.mk-badge-inline{position:static;transform:none;display:inline-block;box-shadow:none;cursor:default}
+.mk-pin{position:absolute;transform:translate(-55%,-45%);width:22px;height:22px;border-radius:11px 11px 11px 2px;border:0;
+  background:var(--mk-pin);color:#fff;font:800 11px/22px var(--mk-font);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.mk-layer>*{white-space:nowrap;box-sizing:border-box}
+.mk-opt{position:absolute;transform:translate(-100%,-4px);margin:0;font:700 12px var(--mk-font);padding:5px 10px;border-radius:999px;
+  border:1px solid var(--mk-line);background:var(--mk-surface);color:var(--mk-ink);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.mk-opt.mk-on{background:var(--mk-accent);border-color:var(--mk-accent);color:#fff}
+.mk-flash{animation:mk-flash 1.2s ease}
+@keyframes mk-flash{0%,60%{outline:3px solid var(--mk-badge);outline-offset:3px}100%{outline:3px solid transparent;outline-offset:3px}}
+
+/* ---------- 뱃지 설명 표 ---------- */
+.mk-legend{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.mk-legend th{text-align:left;font-size:12px;color:var(--mk-ink2);font-weight:600;padding:6px 10px;border-bottom:1px solid var(--mk-line)}
+.mk-legend td{padding:8px 10px;border-bottom:1px solid var(--mk-line);vertical-align:top}
+.mk-legend td:first-child{width:48px}.mk-legend td:nth-child(2){width:30%;color:var(--mk-ink2)}
+.mk-legend tbody tr{cursor:pointer}.mk-legend tbody tr:hover{background:color-mix(in srgb,var(--mk-badge) 12%,transparent)}
+
+/* ---------- 코멘트 모드 ---------- */
+.mk-commenting body *:not(.mk-ui):not(.mk-ui *){cursor:crosshair!important}
+.mk-hover{position:absolute;z-index:2147482990;pointer-events:none;outline:2px dashed var(--mk-pin);outline-offset:1px;border-radius:4px;
+  background:color-mix(in srgb,var(--mk-pin) 8%,transparent)}
+.mk-pop{position:absolute;z-index:2147483200;background:var(--mk-surface);color:var(--mk-ink);border:1px solid var(--mk-line);border-radius:12px;
+  padding:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);font:14px/1.5 var(--mk-font);box-sizing:border-box}
+.mk-pop-k{font-size:12px;color:var(--mk-ink2);margin-bottom:4px}
+.mk-pop-t{margin-bottom:8px;white-space:pre-wrap}
+.mk-quote{font-weight:600}
+.mk-pop textarea{width:100%;box-sizing:border-box;font:14px/1.5 var(--mk-font);border:1px solid var(--mk-line);border-radius:8px;padding:8px;
+  background:var(--mk-bg);color:var(--mk-ink);resize:vertical}
+.mk-pop-btns{display:flex;justify-content:flex-end;gap:6px;margin-top:8px}
+.mk-ui button{font:600 13px var(--mk-font)}
+.mk-pop-btns button,.mk-bar button{padding:7px 12px;border-radius:999px;border:1px solid var(--mk-line);background:transparent;color:var(--mk-ink);cursor:pointer}
+.mk-ui .mk-primary{background:var(--mk-ink);color:var(--mk-bg);border-color:var(--mk-ink)}
+.mk-ui .mk-ghost{border-color:transparent}
+
+/* ---------- 하단 막대 ---------- */
+.mk-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147483100;display:flex;align-items:center;gap:6px;
+  max-width:calc(100vw - 32px);box-sizing:border-box;padding:6px;border-radius:999px;background:var(--mk-surface);border:1px solid var(--mk-line);
+  box-shadow:0 8px 30px rgba(0,0,0,.18);font-family:var(--mk-font)}
+.mk-bar button{white-space:nowrap}
+.mk-bar button.mk-on{background:var(--mk-pin);border-color:var(--mk-pin);color:#fff}
+.mk-bar button.mk-has::after{content:" •";color:var(--mk-pin)}
+.mk-bar .mk-icon{border-color:transparent;color:var(--mk-ink2);padding:7px 9px}
+.mk-sep{width:1px;height:20px;background:var(--mk-line);margin:0 2px}
+.mk-hint{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;
+  background:var(--mk-pin);color:#fff;padding:4px 10px;border-radius:999px}
+.mk-bar .mk-short{display:none}
+@media (max-width:560px){.mk-bar{gap:2px}.mk-bar button{padding:7px 9px}.mk-bar .mk-long{display:none}.mk-bar .mk-short{display:inline}}
+.mk-toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:2147483300;background:var(--mk-ink);color:var(--mk-bg);
+  padding:8px 14px;border-radius:999px;font:600 13px var(--mk-font)}
+@media print{.mk-ui{display:none!important}body{padding-bottom:0}}
+</style>
+<script id="mockup-kit-js">
+/* mockup kit — 시안용 공용 부품
+ * 뱃지(data-badge) · 뱃지 설명 표 · 부위별 코멘트 · 안 고르기(data-option) · 화면 전환(data-show/data-view)
+ * · 하단 「Claude에게 보낼 내용 복사」 단추. 의존성 없음. 시안 HTML 끝에 그대로 넣어 쓴다. */
+(() => {
+  if (window.__mkKit) return; window.__mkKit = true;
+  const EN = /^en/i.test(document.documentElement.lang || '');
+  const T = EN ? {
+    comment: 'Comment', commenting: 'Click any part · Esc to stop', general: 'Overall note',
+    copy: 'Copy for Claude', copyShort: 'Copy',copied: 'Copied — paste it into your Claude chat', clear: 'Clear all',
+    clearQ: 'Delete all comments and picks on this page?', save: 'Save', cancel: 'Cancel', del: 'Delete',
+    ph: 'What should change here?', phGeneral: 'Overall feedback on this mockup', legend: 'What changes (badges)',
+    no: '#', where: 'Where', what: 'What changes', pick: 'Pick this', picked: 'Picked', empty: 'No comments yet',
+    copyFail: 'Copy was blocked — select all and copy this text', close: 'Close',
+    head: 'Mockup feedback', picks: 'Picks', comments: 'Comments', overall: 'Overall', badge: 'badge',
+    view: 'view', option: 'option', hint: 'Revise the mockup with this feedback (or implement it if everything is approved).'
+  } : {
+    comment: '코멘트', commenting: '아무 곳이나 누르세요 · Esc로 끝', general: '전체 의견',
+    copy: 'Claude에게 보낼 내용 복사', copyShort: '복사',copied: '복사했어요 — Claude 대화창에 붙여 넣으세요', clear: '모두 지우기',
+    clearQ: '이 시안의 코멘트와 고른 안을 모두 지울까요?', save: '저장', cancel: '취소', del: '삭제',
+    ph: '여기를 어떻게 바꿀까요?', phGeneral: '시안 전체에 대한 의견', legend: '바뀌는 곳 (뱃지 설명)',
+    no: '번호', where: '어디', what: '무엇이 바뀌나', pick: '이 안으로', picked: '고름', empty: '아직 코멘트가 없어요',
+    copyFail: '복사가 막혔어요 — 아래 글을 모두 골라 복사하세요', close: '닫기',
+    head: '시안 피드백', picks: '고른 안', comments: '코멘트', overall: '전체 의견', badge: '뱃지',
+    view: '화면', option: '안', hint: '이 피드백대로 시안을 고쳐 주세요(모두 승인이면 구현).'
+  };
+  const KEY = 'mk:' + location.pathname;
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+  const S = Object.assign({ comments: [], general: '', picks: {} }, load());
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const h = (tag, attrs = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) k === 'text' ? (e.textContent = v) : e.setAttribute(k, v);
+    kids.forEach(k => e.append(k)); return e;
+  };
+  const isKit = el => !!(el && el.closest && el.closest('.mk-ui'));
+  const clean = s => (s || '').replace(/\s+/g, ' ').trim();
+
+  /* ---------- 위치·문맥 ---------- */
+  const heads = () => $$('h1,h2,h3').filter(x => !isKit(x));
+  function headingOf(el) {
+    let last = null;
+    for (const hd of heads()) {
+      if (hd === el || hd.contains(el)) return clean(hd.textContent);
+      if (hd.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) last = hd; else break;
+    }
+    return last ? clean(last.textContent) : '';
+  }
+  function labelOf(el) {
+    const a = el.getAttribute('aria-label') || el.getAttribute('title') || el.getAttribute('alt');
+    let t = clean(a || el.innerText || el.value || '');
+    if (!t) t = '<' + el.tagName.toLowerCase() + (el.className && typeof el.className === 'string' ? '.' + el.className.trim().split(/\s+/)[0] : '') + '>';
+    return t.length > 48 ? t.slice(0, 47) + '…' : t;
+  }
+  function selectorOf(el) {
+    if (el.id && document.querySelectorAll('#' + CSS.escape(el.id)).length === 1) return '#' + CSS.escape(el.id);
+    const parts = [];
+    while (el && el.nodeType === 1 && el !== document.body) {
+      if (el.id && document.querySelectorAll('#' + CSS.escape(el.id)).length === 1) { parts.unshift('#' + CSS.escape(el.id)); break; }
+      let i = 1, s = el; while ((s = s.previousElementSibling)) if (s.tagName === el.tagName) i++;
+      parts.unshift(el.tagName.toLowerCase() + ':nth-of-type(' + i + ')'); el = el.parentElement;
+    }
+    return (parts[0] && parts[0][0] === '#' ? '' : 'body > ') + parts.join(' > ');
+  }
+  function contextOf(el) {
+    const b = el.closest('[data-badge]'), v = el.closest('[data-view]'), o = el.closest('[data-option]');
+    const col = el.closest('[data-label]');
+    return {
+      heading: headingOf(el), badge: b ? b.dataset.badge : '', view: v ? v.dataset.view : '',
+      option: o ? o.dataset.option : '', col: col ? col.dataset.label : '', label: labelOf(el), sel: selectorOf(el)
+    };
+  }
+  const visible = el => el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+
+  /* ---------- 겹침 층 (뱃지·핀) ---------- */
+  const layer = h('div', { class: 'mk-ui mk-layer' });
+  const pop = h('div', { class: 'mk-ui mk-pop', hidden: '' });
+  let raf = 0;
+  const sched = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; place(); }); };
+  function pos(el, node, corner) {
+    if (!visible(el)) { node.style.display = 'none'; return; }
+    const r = el.getBoundingClientRect(); node.style.display = '';
+    const x = (corner.includes('r') ? r.right : r.left) + scrollX, y = (corner.includes('b') ? r.bottom : r.top) + scrollY;
+    node.style.left = x + 'px'; node.style.top = y + 'px';
+  }
+  const badgeNodes = new Map();
+  function buildBadges() {
+    badgeNodes.forEach(n => n.remove()); badgeNodes.clear();
+    $$('[data-badge]').forEach(el => {
+      if (isKit(el)) return;
+      const n = h('button', { class: 'mk-badge', type: 'button', text: el.dataset.badge });
+      if (el.dataset.note) n.title = el.dataset.note;
+      n.addEventListener('click', e => { e.stopPropagation(); showNote(el, n); });
+      layer.append(n); badgeNodes.set(el, n);
+    });
+  }
+  const pinNodes = [];
+  function buildPins() {
+    pinNodes.splice(0).forEach(n => n.remove());
+    S.comments.forEach((c, i) => {
+      let el = null; try { el = document.querySelector(c.sel); } catch (e) {}
+      const n = h('button', { class: 'mk-pin', type: 'button', text: String(i + 1), title: c.text });
+      n._el = el; n.addEventListener('click', e => { e.stopPropagation(); if (el) openEditor(el, c); });
+      layer.append(n); pinNodes.push(n);
+    });
+  }
+  function place() {
+    badgeNodes.forEach((n, el) => pos(el, n, el.dataset.badgePos || 'tl'));
+    pinNodes.forEach(n => n._el ? pos(n._el, n, 'tr') : (n.style.display = 'none'));
+    renderOptionButtons();
+  }
+  function showNote(el, anchor) {
+    closePop();
+    const ctx = headingOf(el);
+    pop.replaceChildren(h('div', { class: 'mk-pop-k', text: (EN ? 'Badge ' : '뱃지 ') + el.dataset.badge + (ctx ? ' · ' + ctx : '') }),
+      h('div', { class: 'mk-pop-t', text: el.dataset.note || '' }));
+    openPop(anchor);
+  }
+  function openPop(anchor) {
+    pop.hidden = false;
+    const r = anchor.getBoundingClientRect(), w = Math.min(340, innerWidth - 24);
+    pop.style.width = w + 'px';
+    pop.style.left = Math.max(12, Math.min(r.left + scrollX, scrollX + innerWidth - w - 12)) + 'px';
+    pop.style.top = (r.bottom + scrollY + 8) + 'px';
+  }
+  function closePop() { pop.hidden = true; pop.replaceChildren(); }
+
+  /* ---------- 뱃지 설명 표 ---------- */
+  function buildLegend() {
+    const items = new Map();
+    $$('[data-badge]').forEach(el => {
+      if (isKit(el)) return; const k = el.dataset.badge;
+      if (!items.has(k)) items.set(k, { el, where: headingOf(el), note: el.dataset.note || '' });
+      else if (!items.get(k).note && el.dataset.note) items.get(k).note = el.dataset.note;
+    });
+    if (!items.size) return;
+    let box = $('[data-mk-legend]');
+    if (!box) { box = h('section', { 'data-mk-legend': '', class: 'mk-sec' }); ($('.mk-page') || document.body).append(box); }
+    const tb = h('tbody');
+    [...items.entries()].sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true })).forEach(([k, it]) => {
+      const tr = h('tr', {}, h('td', {}, h('span', { class: 'mk-badge mk-badge-inline', text: k })),
+        h('td', { text: it.where }), h('td', { text: it.note }));
+      tr.addEventListener('click', () => { it.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); flash(it.el); });
+      tb.append(tr);
+    });
+    box.replaceChildren(h('h2', { text: T.legend }),
+      h('table', { class: 'mk-legend' }, h('thead', {}, h('tr', {}, h('th', { text: T.no }), h('th', { text: T.where }), h('th', { text: T.what }))), tb));
+  }
+  function flash(el) { el.classList.remove('mk-flash'); void el.offsetWidth; el.classList.add('mk-flash'); }
+
+  /* ---------- 화면 전환 data-show="묶음:이름" ↔ data-view="묶음:이름" ---------- */
+  function show(key) {
+    const g = key.split(':')[0];
+    $$('[data-view]').forEach(v => { if (v.dataset.view.split(':')[0] === g) v.hidden = v.dataset.view !== key; });
+    $$('[data-show]').forEach(b => { if (b.dataset.show.split(':')[0] === g) b.classList.toggle('mk-on', b.dataset.show === key); });
+    sched();
+  }
+  function initViews() {
+    const groups = new Map();
+    $$('[data-show]').forEach(b => { const g = b.dataset.show.split(':')[0]; if (!groups.has(g) || b.classList.contains('mk-on')) groups.set(g, b.dataset.show); });
+    groups.forEach(k => show(k));
+  }
+  document.addEventListener('click', e => {
+    if (commenting) return; const b = e.target.closest && e.target.closest('[data-show]');
+    if (b && !isKit(b)) show(b.dataset.show);
+  });
+
+  /* ---------- 안 고르기 data-options="묶음" > data-option="안 A" ---------- */
+  const optBtns = new Map();
+  function renderOptionButtons() {
+    $$('[data-option]').forEach(el => {
+      const grp = el.closest('[data-options]'); if (!grp) return;
+      const g = grp.dataset.options, o = el.dataset.option;
+      let b = optBtns.get(el);
+      if (!b) {
+        b = h('button', { class: 'mk-opt', type: 'button' });
+        b.addEventListener('click', e => { e.stopPropagation(); S.picks[g] = S.picks[g] === o ? undefined : o; if (!S.picks[g]) delete S.picks[g]; save(); renderOptionButtons(); updateBar(); });
+        layer.append(b); optBtns.set(el, b);
+      }
+      const on = S.picks[g] === o;
+      b.textContent = on ? '✓ ' + T.picked : T.pick; b.classList.toggle('mk-on', on); el.classList.toggle('mk-picked', on);
+      pos(el, b, 'tr');
+    });
+  }
+
+  /* ---------- 코멘트 ---------- */
+  let commenting = false; const hover = h('div', { class: 'mk-ui mk-hover', hidden: '' });
+  function setCommenting(on) {
+    commenting = on; document.documentElement.classList.toggle('mk-commenting', on);
+    hover.hidden = true; btnC.classList.toggle('mk-on', on); hint.hidden = !on; if (!on) closePop();
+  }
+  document.addEventListener('mousemove', e => {
+    if (!commenting || !pop.hidden) return; const el = e.target;
+    if (isKit(el) || el === document.documentElement || el === document.body) { hover.hidden = true; return; }
+    const r = el.getBoundingClientRect(); hover.hidden = false;
+    Object.assign(hover.style, { left: r.left + scrollX + 'px', top: r.top + scrollY + 'px', width: r.width + 'px', height: r.height + 'px' });
+  }, true);
+  document.addEventListener('click', e => {
+    if (!commenting || isKit(e.target)) return;
+    e.preventDefault(); e.stopPropagation(); hover.hidden = true; openEditor(e.target, null);
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (e.target.closest && (e.target.closest('textarea,input,[contenteditable]'))) {
+      if (e.key === 'Escape') { closePop(); e.target.blur(); }
+      return;
+    }
+    if (e.key === 'Escape') { closePop(); setCommenting(false); }
+    if ((e.key === 'c' || e.key === 'C') && !e.metaKey && !e.ctrlKey && !e.altKey) setCommenting(!commenting);
+  });
+  function openEditor(el, existing) {
+    closePop();
+    const ctx = existing || contextOf(el);
+    const ta = h('textarea', { placeholder: T.ph, rows: '3' }); ta.value = existing ? existing.text : '';
+    const where = [ctx.heading, ctx.col, ctx.badge && T.badge + ' ' + ctx.badge, ctx.view && T.view + ' ' + ctx.view].filter(Boolean).join(' › ');
+    const done = () => {
+      const v = ta.value.trim();
+      if (existing) { if (v) existing.text = v; else S.comments.splice(S.comments.indexOf(existing), 1); }
+      else if (v) S.comments.push(Object.assign(ctx, { text: v, at: Date.now() }));
+      save(); closePop(); buildPins(); sched(); updateBar();
+    };
+    ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) done(); });
+    const btns = h('div', { class: 'mk-pop-btns' });
+    if (existing) { const d = h('button', { type: 'button', class: 'mk-ghost', text: T.del }); d.onclick = () => { ta.value = ''; done(); }; btns.append(d); }
+    const c = h('button', { type: 'button', class: 'mk-ghost', text: T.cancel }); c.onclick = closePop;
+    const s = h('button', { type: 'button', class: 'mk-primary', text: T.save + ' ⌘↵' }); s.onclick = done;
+    btns.append(c, s);
+    pop.replaceChildren(h('div', { class: 'mk-pop-k', text: where || T.comment }), h('div', { class: 'mk-pop-t mk-quote', text: '“' + ctx.label + '”' }), ta, btns);
+    openPop(el); ta.focus();
+  }
+  function openGeneral() {
+    closePop();
+    const ta = h('textarea', { placeholder: T.phGeneral, rows: '5' }); ta.value = S.general || '';
+    const s = h('button', { type: 'button', class: 'mk-primary', text: T.save }); const c = h('button', { type: 'button', class: 'mk-ghost', text: T.cancel });
+    s.onclick = () => { S.general = ta.value.trim(); save(); closePop(); updateBar(); }; c.onclick = closePop;
+    pop.replaceChildren(h('div', { class: 'mk-pop-k', text: T.general }), ta, h('div', { class: 'mk-pop-btns' }, c, s));
+    openPop(btnG); pop.style.top = ''; pop.style.position = 'fixed'; pop.style.bottom = '72px';
+    pop.style.left = Math.max(12, (innerWidth - parseFloat(pop.style.width)) / 2) + 'px'; ta.focus();
+  }
+
+  /* ---------- 내보내기 ---------- */
+  function exportText() {
+    const file = decodeURIComponent(location.pathname.split('/').pop() || '');
+    const L = ['# ' + T.head + ': ' + (document.title || file), (EN ? 'File: ' : '파일: ') + file, ''];
+    const picks = Object.entries(S.picks);
+    if (picks.length) { L.push('## ' + T.picks); picks.forEach(([g, o]) => L.push('- ' + g + ': ' + o)); L.push(''); }
+    if (S.comments.length) {
+      L.push('## ' + T.comments);
+      S.comments.forEach((c, i) => {
+        const where = [c.heading, c.col, c.badge && T.badge + ' ' + c.badge, c.view && T.view + ' ' + c.view, c.option && T.option + ' ' + c.option].filter(Boolean).join(' › ');
+        L.push((i + 1) + '. [' + where + '] “' + c.label + '”', '   → ' + c.text.replace(/\n/g, '\n     '), '   (' + c.sel + ')');
+      });
+      L.push('');
+    }
+    if (S.general) L.push('## ' + T.overall, S.general, '');
+    L.push('---', T.hint);
+    return L.join('\n');
+  }
+  async function copyAll() {
+    const txt = exportText();
+    let ok = false;
+    try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {
+      const ta = h('textarea'); ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0'; document.body.append(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch (e2) {} ta.remove();
+    }
+    if (ok) return toast(T.copied);
+    const ta = h('textarea', { rows: '12', readonly: '' }); ta.value = txt;
+    const c = h('button', { type: 'button', class: 'mk-primary', text: T.close }); c.onclick = closePop;
+    pop.replaceChildren(h('div', { class: 'mk-pop-k', text: T.copyFail }), ta, h('div', { class: 'mk-pop-btns' }, c));
+    openPop(btnCopy); Object.assign(pop.style, { position: 'fixed', top: '', bottom: '72px', width: Math.min(560, innerWidth - 24) + 'px', left: Math.max(12, (innerWidth - Math.min(560, innerWidth - 24)) / 2) + 'px' });
+    ta.select();
+  }
+  function toast(msg) { const t = h('div', { class: 'mk-ui mk-toast', text: msg }); document.body.append(t); setTimeout(() => t.remove(), 2400); }
+
+  /* ---------- 하단 막대 ---------- */
+  const btnC = h('button', { type: 'button', title: 'C' }, '💬 ' + T.comment);
+  const btnG = h('button', { type: 'button' }, T.general);
+  const btnCopy = h('button', { type: 'button', class: 'mk-primary' });
+  const btnX = h('button', { type: 'button', class: 'mk-icon', title: T.clear, 'aria-label': T.clear }, '⌫');
+  const hint = h('span', { class: 'mk-hint', hidden: '' }, T.commenting);
+  const bar = h('div', { class: 'mk-ui mk-bar' }, btnC, btnG, h('span', { class: 'mk-sep' }), btnCopy, btnX, hint);
+  btnC.onclick = () => setCommenting(!commenting); btnG.onclick = openGeneral; btnCopy.onclick = copyAll;
+  btnX.onclick = () => { if (confirm(T.clearQ)) { S.comments = []; S.general = ''; S.picks = {}; save(); buildPins(); sched(); updateBar(); } };
+  function updateBar() {
+    const n = S.comments.length + (S.general ? 1 : 0) + Object.keys(S.picks).length;
+    btnCopy.replaceChildren(h('span', { class: 'mk-long', text: T.copy }), h('span', { class: 'mk-short', text: T.copyShort }), n ? ' · ' + n : '');
+    btnG.classList.toggle('mk-has', !!S.general);
+  }
+  document.addEventListener('mousedown', e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.mk-badge,.mk-pin')) closePop(); }, true);
+
+  /* ---------- 시작 ---------- */
+  function init() {
+    document.body.append(layer, hover, pop, bar);
+    initViews(); buildLegend(); buildBadges(); buildPins(); updateBar(); place();
+    addEventListener('resize', sched); addEventListener('scroll', sched, true); addEventListener('load', sched);
+    document.addEventListener('transitionend', sched, true); document.addEventListener('click', () => setTimeout(sched, 30));
+    if ('ResizeObserver' in window) new ResizeObserver(sched).observe(document.body);
+    document.fonts && document.fonts.ready.then(sched);
+    let mt = 0; new MutationObserver(ms => {
+      if (ms.every(m => isKit(m.target))) return;
+      clearTimeout(mt); mt = setTimeout(() => { if ($$('[data-badge]').length !== badgeNodes.size) { buildBadges(); buildLegend(); } sched(); }, 60);
+    }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'class', 'style', 'open'] });
+  }
+  window.mockupKit = { show, exportText, refresh: () => { buildBadges(); buildLegend(); buildPins(); sched(); } };
+  document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
+})();
+</script>
+<!-- mockup-kit:end -->
+</body>
+</html>
