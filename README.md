@@ -1,5 +1,17 @@
 # 5E 공문서 소개 페이지 (v7 · 에듀파인 흐름 · 실제 한글 조판)
 
+- 배포: https://seungyeon980808-pixel.github.io/5e-doc/ (GitHub Pages, main 브랜치 루트의 index.html)
+- 맥에서 이어 하기:
+  ```
+  git clone https://github.com/seungyeon980808-pixel/5e-doc.git
+  cd 5e-doc
+  python3 -m http.server 4377   # http://localhost:4377
+  ```
+  고칠 곳은 `src.html`, 고친 뒤 `python3 build.py`로 `index.html`을 다시 만들고 커밋·푸시하면 배포된다.
+- 맥에서 안 되는 것: 계획안·점검표의 **쪽 그림을 새로 뽑는 일**은 한컴오피스 한글(Windows) 자동화가 필요하다(school-gongmun-plugin의 `paper.py`·`hwp_check.py`). 그림 파일은 이미 `img/`에 있어서 보는 데는 문제없다.
+- 글꼴: 굴림·휴먼명조·HY헤드라인 같은 한글/윈도 글꼴은 맥에 없어서 대체 글꼴로 보인다(공문·신청서 HTML 부분). 실제 모습은 윈도 PC에서 확인.
+- ⚠ 공개 저장소다. 실명·전화번호가 들어 있다(사용자 확인 후 공개, 2026-12-02).
+
 v7: 문서는 완성본으로 바로 보인다(써지는 연출 없음). 첨부는 문서 오른쪽 칸.
 - 계획안(img/doc-plan-1·2.webp): 학교 계획안 양식 사본에 paper.py set으로 5E 내용을 채우고 hwp_check.py --images로 한글이 조판한 쪽 그림.
 - 윤리 점검표(img/doc-eth-1.webp): kordoc generate_document(보고서 프리셋, 맑은 고딕)로 만든 HWPX를 한글로 조판한 쪽 그림.
