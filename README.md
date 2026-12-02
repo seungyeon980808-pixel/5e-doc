@@ -1,6 +1,8 @@
 # 5E 공문서 소개 페이지 (v7 · 에듀파인 흐름 · 실제 한글 조판)
 
 - 배포: https://seungyeon980808-pixel.github.io/5e-doc/ (GitHub Pages, main 브랜치 루트의 index.html)
+- 사용자 도메인(예정): **https://doc.5e.ai.kr/** — DNS에 `CNAME doc → seungyeon980808-pixel.github.io`를 추가한 뒤 이 저장소에 CNAME 파일(`doc.5e.ai.kr`)과 Pages 사용자 도메인을 켠다. 켜는 순간 github.io 주소는 doc.5e.ai.kr로 넘어가므로 DNS가 먼저다. 연결되면 HTTPS 강제도 켠다.
+- **고칠 곳은 이 저장소 한 곳**(5E 저장소의 www.5e.ai.kr/doc/ 경로는 쓰지 않는다). 주소를 나중에 www.5e.ai.kr/doc/ 등으로 옮기면 이 저장소의 사용자 도메인만 바꾸거나 끄면 된다.
 - 맥에서 이어 하기:
   ```
   git clone https://github.com/seungyeon980808-pixel/5e-doc.git
